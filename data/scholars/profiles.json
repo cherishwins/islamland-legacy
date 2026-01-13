@@ -1,0 +1,184 @@
+{
+  "scholars": [
+    {
+      "id": "abdullah-sheikh",
+      "name": "Sheikh Abdullah bin Abdulaziz",
+      "title": "Senior Islamic Scholar",
+      "specialization": "Quranic Studies and Tafsir",
+      "education": [
+        "PhD in Quranic Sciences, Al-Azhar University",
+        "Masters in Islamic Jurisprudence, Medina University",
+        "Bachelors in Sharia Law, Riyadh University"
+      ],
+      "experience": 25,
+      "languages": ["Arabic", "English", "Urdu"],
+      "location": "Riyadh, Saudi Arabia",
+      "bio": "Senior Islamic scholar with over 25 years of experience in teaching Quranic sciences and Islamic jurisprudence. Known for his clear explanations and patient approach to teaching.",
+      "achievements": [
+        "Author of 15 books on Quranic studies",
+        "Lecturer at international Islamic conferences",
+        "Advisor to Islamic educational institutions"
+      ],
+      "contact": {
+        "email": "sheikh.abdullah@islamland.com",
+        "available": true
+      },
+      "verified": true,
+      "image": "resources/scholar-portraits/scholar-1.jpg",
+      "online": true,
+      "responseTime": "24-48 hours"
+    },
+    {
+      "id": "fatima-ahmed",
+      "name": "Dr. Fatima Ahmed",
+      "title": "Islamic Studies Professor",
+      "specialization": "Women's Studies and Islamic Law",
+      "education": [
+        "PhD in Islamic Studies, University of London",
+        "Masters in Middle Eastern Studies, Harvard University",
+        "Bachelors in Law, Cairo University"
+      ],
+      "experience": 18,
+      "languages": ["Arabic", "English", "French"],
+      "location": "London, United Kingdom",
+      "bio": "Professor of Islamic Studies specializing in women's rights and Islamic law. Active in interfaith dialogue and Islamic education for Western audiences.",
+      "achievements": [
+        "Author of 8 books on women in Islam",
+        "Speaker at UN conferences on women's rights",
+        "Founder of Islamic women's education center"
+      ],
+      "contact": {
+        "email": "dr.fatima@islamland.com",
+        "available": true
+      },
+      "verified": true,
+      "image": "resources/scholar-portraits/scholar-2.jpg",
+      "online": false,
+      "responseTime": "48-72 hours"
+    },
+    {
+      "id": "yasir-qadhi",
+      "name": "Dr. Yasir Qadhi",
+      "title": "Dean of Academic Affairs",
+      "specialization": "Hadith Studies and Islamic History",
+      "education": [
+        "PhD in Hadith Studies, University of Wales",
+        "Masters in Islamic Theology, Islamic University of Madinah",
+        "Bachelors in Chemical Engineering, University of Houston"
+      ],
+      "experience": 20,
+      "languages": ["Arabic", "English"],
+      "location": "Texas, United States",
+      "bio": "American Islamic scholar, theologian, and dean of academic affairs at Al-Maghrib Institute. Known for his expertise in Hadith sciences and Islamic history.",
+      "achievements": [
+        "Dean of Al-Maghrib Institute",
+        "Author of 12 books on Islamic sciences",
+        "Lecturer at major Islamic conferences worldwide"
+      ],
+      "contact": {
+        "email": "dr.yasir@islamland.com",
+        "available": false
+      },
+      "verified": true,
+      "image": "resources/scholar-portraits/scholar-1.jpg",
+      "online": true,
+      "responseTime": "72 hours"
+    },
+    {
+      "id": "bilal-philips",
+      "name": "Abu Ameenah Bilal Philips",
+      "title": "Islamic Education Specialist",
+      "specialization": "Comparative Religion and Islamic Education",
+      "education": [
+        "PhD in Islamic Theology, University of Wales",
+        "Masters in Aqeedah, Islamic University of Madinah",
+        "Bachelors in Education, University of Riyadh"
+      ],
+      "experience": 35,
+      "languages": ["Arabic", "English"],
+      "location": "Doha, Qatar",
+      "bio": "Canadian Muslim teacher, speaker, and author known for his work in Islamic education and comparative religion. Founded Islamic Online University.",
+      "achievements": [
+        "Founder of Islamic Online University",
+        "Author of 20+ Islamic educational books",
+        "Lecturer in over 60 countries"
+      ],
+      "contact": {
+        "email": "bilal.philips@islamland.com",
+        "available": true
+      },
+      "verified": true,
+      "image": "resources/scholar-portraits/scholar-2.jpg",
+      "online": false,
+      "responseTime": "48 hours"
+    }
+  ],
+  "classicalScholars": [
+    {
+      "id": "ibn-kathir",
+      "name": "Ismail ibn Umar ibn Kathir",
+      "title": "Imam, Historian, and Mufassir",
+      "specialization": "Tafsir and Islamic History",
+      "lived": "1300-1373 CE",
+      "location": "Damascus, Syria",
+      "bio": "Renowned Syrian scholar known for his monumental works in Tafsir (Tafsir Ibn Kathir) and Islamic history (Al-Bidayah wa'l-Nihayah).",
+      "majorWorks": [
+        "Tafsir Ibn Kathir",
+        "Al-Bidayah wa'l-Nihayah",
+        "Sahih Ibn Kathir",
+        "Al-Sira al-Nabawiyya"
+      ],
+      "contributions": [
+        "Authoritative Quranic commentary",
+        "Comprehensive Islamic history",
+        "Hadith authentication methodology"
+      ],
+      "image": "resources/scholar-portraits/scholar-1.jpg",
+      "influence": "His Tafsir is one of the most widely read and referenced works in Islamic literature."
+    },
+    {
+      "id": "imam-nawawi",
+      "name": "Yahya ibn Sharaf al-Nawawi",
+      "title": "Imam and Hadith Master",
+      "specialization": "Hadith and Islamic Jurisprudence",
+      "lived": "1233-1277 CE",
+      "location": "Nawa, Syria",
+      "bio": "Syrian Shafi'i scholar and hadith master known for his concise yet comprehensive works in Hadith and Islamic law.",
+      "majorWorks": [
+        "Riyad-us-Saliheen",
+        "Al-Arba'in an-Nawawiyya",
+        "Sharh Sahih Muslim",
+        "Minhaj at-Talibin"
+      ],
+      "contributions": [
+        "Hadith collection and commentary",
+        "Islamic legal methodology",
+        "Spiritual guidance literature"
+      ],
+      "image": "resources/scholar-portraits/scholar-2.jpg",
+      "influence": "His works are foundational texts in Islamic education and spirituality."
+    },
+    {
+      "id": "al-ghazali",
+      "name": "Abu Hamid al-Ghazali",
+      "title": "Hujjat al-Islam (Proof of Islam)",
+      "specialization": "Islamic Philosophy and Spirituality",
+      "lived": "1058-1111 CE",
+      "location": "Tus, Persia",
+      "bio": "Persian Islamic philosopher, theologian, and mystic who revitalized Islamic spirituality and Sufism.",
+      "majorWorks": [
+        "Ihya Ulum ad-Din",
+        "The Revival of the Religious Sciences",
+        "The Alchemy of Happiness",
+        "The Incoherence of the Philosophers"
+      ],
+      "contributions": [
+        "Islamic spiritual revival",
+        "Integration of Sharia and Sufism",
+        "Philosophical defense of Islam"
+      ],
+      "image": "resources/scholar-portraits/scholar-1.jpg",
+      "influence": "Considered one of the most influential Muslims in history, his works continue to inspire millions."
+    }
+  ]
+}

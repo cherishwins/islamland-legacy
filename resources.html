@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Resources Library - Islam Land</title>
+    <meta name="description" content="Comprehensive library of Islamic books, videos, audios, and articles. Search and filter through thousands of authentic Islamic resources.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <style>
+        :root {
+            --primary-teal: #1a5f5f;
+            --warm-gold: #d4af37;
+            --soft-cream: #f8f6f0;
+            --charcoal: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #f0f4f4 100%);
+            color: var(--charcoal);
+        }
+        
+        .resources-header {
+            background: linear-gradient(rgba(26, 95, 95, 0.9), rgba(26, 95, 95, 0.8)), 
+                        url('resources/geometric-bg.jpg') center/cover;
+            min-height: 200px;
+        }
+        
+        .filter-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(26, 95, 95, 0.1);
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 20px 40px rgba(26, 95, 95, 0.15);
+            border-color: var(--warm-gold);
+        }
+        
+        .resource-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--charcoal);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--warm-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary-teal);
+            color: white;
+            border-color: var(--primary-teal);
+        }
+        
+        .search-box {
+            background: white;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(26, 95, 95, 0.1);
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--warm-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .category-tag {
+            background: var(--primary-teal);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .level-badge {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .level-beginner {
+            background: #e6f3ff;
+            color: #0066cc;
+        }
+        
+        .level-intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .level-advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .rating-stars {
+            color: var(--warm-gold);
+        }
+        
+        .view-toggle {
+            display: flex;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .view-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: none;
+        }
+        
+        .view-btn.active {
+            background: var(--primary-teal);
+            color: white;
+        }
+        
+        .grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .list-view .resource-card {
+            display: flex;
+            align-items: center;
+        }
+        
+        .list-view .resource-card img {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+        
+        .resource-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--warm-gold);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .filter-panel {
+                padding: 1rem;
+            }
+            
+            .grid-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .list-view .resource-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .list-view .resource-card img {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">☪</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold teal-accent">Islam Land</h1>
+                        <p class="text-xs text-gray-600">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-teal-600">Home</a>
+                    <a href="quran.html" class="text-gray-700 hover:text-teal-600">Quran</a>
+                    <a href="resources.html" class="text-teal-600 font-medium">Resources</a>
+                    <a href="community.html" class="text-gray-700 hover:text-teal-600">Community</a>
+                    <a href="support-ibrahim.html" class="text-red-600 font-medium hover:text-red-700">Support Ibrahim</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resources Header -->
+    <section class="resources-header flex items-center justify-center text-center pt-16">
+        <div class="max-w-4xl mx-auto px-4 py-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                Islamic Resources Library
+            </h1>
+            <p class="text-xl text-white/90 mb-8">
+                Discover thousands of authentic Islamic books, videos, audios, and articles
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto">
+                <input type="text" placeholder="Search books, videos, audios, articles..." 
+                       class="search-box" id="main-search">
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter and Content Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- Filter Panel -->
+                <div class="lg:w-1/4">
+                    <div class="filter-panel sticky top-24">
+                        <h3 class="text-xl font-bold mb-6 teal-accent">Filter Resources</h3>
+                        
+                        <!-- Resource Type -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Resource Type</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="books">Books</button>
+                                <button class="filter-btn" data-filter="videos">Videos</button>
+                                <button class="filter-btn" data-filter="audios">Audios</button>
+                                <button class="filter-btn" data-filter="articles">Articles</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Topics -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Topics</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="aqeedah">
+                                    <span class="text-sm">Aqeedah (Creed)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="fiqh">
+                                    <span class="text-sm">Fiqh (Jurisprudence)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="seerah">
+                                    <span class="text-sm">Seerah (Biography)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="tafsir">
+                                    <span class="text-sm">Tafsir (Exegesis)</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="hadith">
+                                    <span class="text-sm">Hadith</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="spirituality">
+                                    <span class="text-sm">Spirituality</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Authors -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Authors</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="ibn-kathir">
+                                    <span class="text-sm">Ibn Kathir</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="nawawi">
+                                    <span class="text-sm">Imam Nawawi</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="sheha">
+                                    <span class="text-sm">Dr. Ash-Sheha</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="qadhi">
+                                    <span class="text-sm">Yasir Qadhi</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" class="rounded" value="philips">
+                                    <span class="text-sm">Bilal Philips</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Level -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Level</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="filter-btn" data-level="beginner">Beginner</button>
+                                <button class="filter-btn" data-level="intermediate">Intermediate</button>
+                                <button class="filter-btn" data-level="advanced">Advanced</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Language -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">Language</h4>
+                            <select class="w-full p-2 border border-gray-300 rounded-lg">
+                                <option value="en">English</option>
+                                <option value="ar">العربية</option>
+                                <option value="fr">Français</option>
+                                <option value="es">Español</option>
+                                <option value="ur">اردو</option>
+                                <option value="tr">Türkçe</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Clear Filters -->
+                        <button class="w-full bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors" id="clear-filters">
+                            Clear All Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Main Content Area -->
+                <div class="lg:w-3/4">
+                    <!-- Results Header -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold teal-accent">Resources</h2>
+                            <p class="text-gray-600" id="results-count">Showing 1,247 resources</p>
+                        </div>
+                        
+                        <!-- View Toggle and Sort -->
+                        <div class="flex items-center space-x-4">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                                    </svg>
+                                </button>
+                                <button class="view-btn" data-view="list">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            
+                            <select class="p-2 border border-gray-300 rounded-lg" id="sort-select">
+                                <option value="popular">Most Popular</option>
+                                <option value="recent">Most Recent</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="alphabetical">Alphabetical</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Resources Grid/List -->
+                    <div class="grid-view fade-in-up" id="resources-container">
+                        <!-- Resources will be populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="text-center mt-12">
+                        <button class="bg-teal-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-teal-700 transition-colors" id="load-more">
+                            Load More Resources
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resource Modal -->
+    <div class="resource-modal" id="resource-modal">
+        <div class="modal-content p-8 m-4">
+            <div class="flex justify-between items-start mb-6">
+                <h2 class="text-2xl font-bold teal-accent" id="modal-title">Resource Title</h2>
+                <button class="text-gray-500 hover:text-gray-700 text-2xl" id="close-modal">&times;</button>
+            </div>
+            <div id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">☪</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">Islam Land</h3>
+                        <p class="text-sm text-gray-400">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    One of the largest Islamic websites dedicated to spreading knowledge about Islam 
+                    in multiple languages across the globe.
+                </p>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Islam Land. All rights reserved. | 
+                        <span class="text-teal-400">أرض الإسلام</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Islamic Resources Library
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeResourcesPage();
+            initializeFilters();
+            initializeViewToggle();
+            initializeSearch();
+            initializeModal();
+            loadResources();
+            initializeScrollAnimations();
+        });
+
+        // Sample resources data
+        const resources = [
+            {
+                id: 1,
+                title: "Al-Amir English Translation of the Quran",
+                author: "Ahmed Al-Amir",
+                type: "books",
+                category: "tafsir",
+                level: "beginner",
+                language: "en",
+                rating: 4.8,
+                downloads: 15420,
+                date: "2023-11-15",
+                description: "A comprehensive English translation of the Noble Quran with detailed commentary and explanations.",
+                image: "resources/quran-mushaf.jpg",
+                tags: ["Quran", "Translation", "English", "Commentary"]
+            },
+            {
+                id: 2,
+                title: "Women in Islam and Refutation of Misconceptions",
+                author: "Dr. Abd Ar-Rahman Ash-Sheha",
+                type: "books",
+                category: "fiqh",
+                level: "intermediate",
+                language: "en",
+                rating: 4.6,
+                downloads: 8920,
+                date: "2023-10-20",
+                description: "Addressing common misconceptions about women's rights and status in Islam with authentic evidence.",
+                image: "resources/scholar-portraits/scholar-1.jpg",
+                tags: ["Women", "Rights", "Islam", "Misconceptions"]
+            },
+            {
+                id: 3,
+                title: "Muhammad (pbuh) the Messenger of Allah",
+                author: "Dr. Abd Ar-Rahman Ash-Sheha",
+                type: "books",
+                category: "seerah",
+                level: "beginner",
+                language: "en",
+                rating: 4.9,
+                downloads: 12350,
+                date: "2023-09-10",
+                description: "A detailed biography of Prophet Muhammad's life, teachings, and legacy for humanity.",
+                image: "resources/scholar-portraits/scholar-2.jpg",
+                tags: ["Prophet", "Biography", "Seerah", "History"]
+            },
+            {
+                id: 4,
+                title: "Does God Exist? - A Rational Approach",
+                author: "Dr. Zakir Naik",
+                type: "videos",
+                category: "aqeedah",
+                level: "intermediate",
+                language: "en",
+                rating: 4.7,
+                downloads: 5670,
+                date: "2023-11-01",
+                description: "A compelling lecture presenting rational arguments for the existence of God from an Islamic perspective.",
+                image: "resources/mosque-architecture/mosque-1.jpg",
+                tags: ["God", "Existence", "Philosophy", "Rational"]
+            },
+            {
+                id: 5,
+                title: "The Key to Understanding Islam",
+                author: "Dr. Abd Ar-Rahman Ash-Sheha",
+                type: "books",
+                category: "aqeedah",
+                level: "beginner",
+                language: "en",
+                rating: 4.5,
+                downloads: 9870,
+                date: "2023-08-15",
+                description: "Essential concepts and principles for newcomers to understand the fundamentals of Islam.",
+                image: "resources/mosque-architecture/mosque-2.jpg",
+                tags: ["Islam", "Basics", "Introduction", "Fundamentals"]
+            },
+            {
+                id: 6,
+                title: "Quranic Recitation - Al-Mushaf Al-Mualem",
+                author: "Al-Minshawi",
+                type: "audios",
+                category: "tafsir",
+                level: "intermediate",
+                language: "ar",
+                rating: 4.8,
+                downloads: 18750,
+                date: "2023-10-05",
+                description: "Beautiful Quranic recitation with teaching methodology for proper Tajweed and pronunciation.",
+                image: "resources/islamic-patterns/pattern-collection.jpg",
+                tags: ["Quran", "Recitation", "Tajweed", "Teaching"]
+            },
+            {
+                id: 7,
+                title: "The Fundamentals of Tawheed",
+                author: "Abu Ameenah Bilal Philips",
+                type: "books",
+                category: "aqeedah",
+                level: "intermediate",
+                language: "en",
+                rating: 4.6,
+                downloads: 7650,
+                date: "2023-07-20",
+                description: "A comprehensive study of Islamic monotheism and the concept of Tawheed in Islam.",
+                image: "resources/islamic-patterns/arabesque-pattern.jpg",
+                tags: ["Tawheed", "Monotheism", "Aqeedah", "Theology"]
+            },
+            {
+                id: 8,
+                title: "Islamic Medicine - Prophetic Healing",
+                author: "Yusuf Al-Hajj Ahmad",
+                type: "books",
+                category: "spirituality",
+                level: "advanced",
+                language: "en",
+                rating: 4.4,
+                downloads: 4320,
+                date: "2023-06-10",
+                description: "Traditional Islamic approaches to health and healing based on Prophetic traditions.",
+                image: "resources/scholar-portraits/scholar-1.jpg",
+                tags: ["Medicine", "Healing", "Prophetic", "Health"]
+            },
+            {
+                id: 9,
+                title: "The Evolution of Fiqh",
+                author: "Abu Ameenah Bilal Philips",
+                type: "books",
+                category: "fiqh",
+                level: "advanced",
+                language: "en",
+                rating: 4.7,
+                downloads: 5890,
+                date: "2023-05-25",
+                description: "Understanding the development of Islamic jurisprudence and the different schools of thought.",
+                image: "resources/scholar-portraits/scholar-2.jpg",
+                tags: ["Fiqh", "Jurisprudence", "Schools", "History"]
+            },
+            {
+                id: 10,
+                title: "Du'a - The Weapon of the Believer",
+                author: "Abu Ammaar Yasir Qadhi",
+                type: "books",
+                category: "spirituality",
+                level: "intermediate",
+                language: "en",
+                rating: 4.8,
+                downloads: 11200,
+                date: "2023-04-15",
+                description: "A comprehensive guide to understanding and making supplications in Islam.",
+                image: "resources/mosque-architecture/mosque-1.jpg",
+                tags: ["Du'a", "Supplication", "Prayer", "Spirituality"]
+            },
+            {
+                id: 11,
+                title: "The Science of Hadith",
+                author: "Dr. Yasir Qadhi",
+                type: "videos",
+                category: "hadith",
+                level: "advanced",
+                language: "en",
+                rating: 4.9,
+                downloads: 6780,
+                date: "2023-03-20",
+                description: "In-depth lectures on the methodology of Hadith criticism and authentication.",
+                image: "resources/mosque-architecture/mosque-2.jpg",
+                tags: ["Hadith", "Science", "Authentication", "Methodology"]
+            },
+            {
+                id: 12,
+                title: "Stories of the Prophets",
+                author: "Ibn Kathir",
+                type: "books",
+                category: "seerah",
+                level: "beginner",
+                language: "en",
+                rating: 4.6,
+                downloads: 14320,
+                date: "2023-02-10",
+                description: "Classic collection of stories about the prophets mentioned in the Quran.",
+                image: "resources/islamic-patterns/pattern-collection.jpg",
+                tags: ["Prophets", "Stories", "Quran", "History"]
+            },
+            {
+                id: 13,
+                title: "Islamic Guidelines for Daily Life",
+                author: "Various Scholars",
+                type: "articles",
+                category: "fiqh",
+                level: "beginner",
+                language: "en",
+                rating: 4.3,
+                downloads: 3450,
+                date: "2023-01-05",
+                description: "Practical guidance for Muslims on everyday matters and religious obligations.",
+                image: "resources/islamic-patterns/arabesque-pattern.jpg",
+                tags: ["Guidelines", "Daily Life", "Practical", "Obligations"]
+            },
+            {
+                id: 14,
+                title: "The Miracles of the Quran",
+                author: "Dr. Zakir Naik",
+                type: "videos",
+                category: "tafsir",
+                level: "intermediate",
+                language: "en",
+                rating: 4.8,
+                downloads: 7890,
+                date: "2022-12-15",
+                description: "Scientific miracles and linguistic wonders found in the Holy Quran.",
+                image: "resources/quran-mushaf.jpg",
+                tags: ["Miracles", "Quran", "Science", "Linguistics"]
+            },
+            {
+                id: 15,
+                title: "Riyad-us-Saliheen (Gardens of the Righteous)",
+                author: "Imam Nawawi",
+                type: "books",
+                category: "hadith",
+                level: "intermediate",
+                language: "en",
+                rating: 4.9,
+                downloads: 19870,
+                date: "2022-11-20",
+                description: "Classic collection of authentic Hadiths on various aspects of Islamic life and morality.",
+                image: "resources/scholar-portraits/scholar-1.jpg",
+                tags: ["Hadith", "Morality", "Collection", "Classic"]
+            }
+        ];
+
+        let filteredResources = [...resources];
+        let currentView = 'grid';
+        let currentSort = 'popular';
+        let currentFilters = {
+            type: 'all',
+            topics: [],
+            authors: [],
+            level: null
+        };
+
+        function initializeResourcesPage() {
+            setupFilterButtons();
+            setupSortSelect();
+            setupViewToggle();
+            setupSearch();
+            loadResources();
+        }
+
+        function setupFilterButtons() {
+            // Type filters
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilters.type = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+
+            // Level filters
+            document.querySelectorAll('[data-level]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-level]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilters.level = btn.dataset.level;
+                    applyFilters();
+                });
+            });
+
+            // Topic and author checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const category = checkbox.closest('div').querySelector('h4').textContent.toLowerCase();
+                    if (category.includes('topic')) {
+                        currentFilters.topics = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                            .map(cb => cb.value);
+                    } else if (category.includes('author')) {
+                        currentFilters.authors = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                            .map(cb => cb.value);
+                    }
+                    applyFilters();
+                });
+            });
+
+            // Clear filters
+            document.getElementById('clear-filters').addEventListener('click', () => {
+                clearAllFilters();
+            });
+        }
+
+        function setupSortSelect() {
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                sortResources();
+                renderResources();
+            });
+        }
+
+        function setupViewToggle() {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentView = btn.dataset.view;
+                    renderResources();
+                });
+            });
+        }
+
+        function setupSearch() {
+            const searchInput = document.getElementById('main-search');
+            let searchTimeout;
+
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const query = e.target.value.toLowerCase();
+                    if (query.length > 2) {
+                        searchResources(query);
+                    } else {
+                        filteredResources = [...resources];
+                        applyFilters();
+                    }
+                }, 300);
+            });
+        }
+
+        function searchResources(query) {
+            filteredResources = resources.filter(resource => 
+                resource.title.toLowerCase().includes(query) ||
+                resource.author.toLowerCase().includes(query) ||
+                resource.description.toLowerCase().includes(query) ||
+                resource.tags.some(tag => tag.toLowerCase().includes(query))
+            );
+            applyFilters();
+        }
+
+        function applyFilters() {
+            let filtered = [...filteredResources];
+
+            // Apply type filter
+            if (currentFilters.type !== 'all') {
+                filtered = filtered.filter(resource => resource.type === currentFilters.type);
+            }
+
+            // Apply level filter
+            if (currentFilters.level) {
+                filtered = filtered.filter(resource => resource.level === currentFilters.level);
+            }
+
+            // Apply topic filters
+            if (currentFilters.topics.length > 0) {
+                filtered = filtered.filter(resource => 
+                    currentFilters.topics.includes(resource.category)
+                );
+            }
+
+            // Apply author filters
+            if (currentFilters.authors.length > 0) {
+                filtered = filtered.filter(resource => {
+                    const authorKey = resource.author.toLowerCase().replace(/[^a-z]+/g, '-');
+                    return currentFilters.authors.some(author => authorKey.includes(author));
+                });
+            }
+
+            filteredResources = filtered;
+            sortResources();
+            renderResources();
+            updateResultsCount();
+        }
+
+        function sortResources() {
+            switch (currentSort) {
+                case 'popular':
+                    filteredResources.sort((a, b) => b.downloads - a.downloads);
+                    break;
+                case 'recent':
+                    filteredResources.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'rating':
+                    filteredResources.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'alphabetical':
+                    filteredResources.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+            }
+        }
+
+        function renderResources() {
+            const container = document.getElementById('resources-container');
+            container.className = currentView === 'grid' ? 'grid-view fade-in-up' : 'list-view fade-in-up';
+            
+            container.innerHTML = filteredResources.map(resource => `
+                <div class="resource-card" data-resource-id="${resource.id}">
+                    <img src="${resource.image}" alt="${resource.title}" loading="lazy">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <span class="category-tag">${resource.category.toUpperCase()}</span>
+                            <span class="level-badge level-${resource.level}">${resource.level}</span>
+                        </div>
+                        
+                        <h3 class="font-bold text-lg mb-2 text-gray-800 line-clamp-2">${resource.title}</h3>
+                        <p class="text-sm text-gray-600 mb-3">By ${resource.author}</p>
+                        <p class="text-gray-700 text-sm mb-4 line-clamp-3">${resource.description}</p>
+                        
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-1">
+                                <span class="rating-stars">★★★★★</span>
+                                <span class="text-sm text-gray-600">${resource.rating}</span>
+                            </div>
+                            <span class="text-sm text-gray-500">${resource.downloads.toLocaleString()} downloads</span>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            ${resource.tags.slice(0, 3).map(tag => 
+                                `<span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs">${tag}</span>`
+                            ).join('')}
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">${formatDate(resource.date)}</span>
+                            <div class="flex space-x-2">
+                                <button class="text-teal-600 hover:text-teal-800 text-sm font-medium" onclick="previewResource(${resource.id})">
+                                    Preview
+                                </button>
+                                <button class="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition-colors">
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click handlers for resource cards
+            document.querySelectorAll('.resource-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        const resourceId = parseInt(card.dataset.resourceId);
+                        previewResource(resourceId);
+                    }
+                });
+            });
+        }
+
+        function previewResource(resourceId) {
+            const resource = resources.find(r => r.id === resourceId);
+            if (!resource) return;
+
+            const modal = document.getElementById('resource-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+
+            modalTitle.textContent = resource.title;
+            modalBody.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <img src="${resource.image}" alt="${resource.title}" class="w-full rounded-lg">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="category-tag">${resource.category.toUpperCase()}</span>
+                            <span class="level-badge level-${resource.level}">${resource.level}</span>
+                        </div>
+                        <p class="text-gray-600 mb-3">By ${resource.author}</p>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="flex items-center space-x-1">
+                                <span class="rating-stars">★★★★★</span>
+                                <span class="text-sm text-gray-600">${resource.rating}</span>
+                            </div>
+                            <span class="text-sm text-gray-500">${resource.downloads.toLocaleString()} downloads</span>
+                        </div>
+                        <p class="text-gray-700 mb-4">${resource.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${resource.tags.map(tag => 
+                                `<span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">${tag}</span>`
+                            ).join('')}
+                        </div>
+                        <p class="text-sm text-gray-500">Published on ${formatDate(resource.date)}</p>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button class="bg-teal-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-teal-700 transition-colors flex-1">
+                        Download Resource
+                    </button>
+                    <button class="border border-teal-600 text-teal-600 px-6 py-3 rounded-lg font-medium hover:bg-teal-50 transition-colors">
+                        Add to Favorites
+                    </button>
+                </div>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function initializeModal() {
+            const modal = document.getElementById('resource-modal');
+            const closeBtn = document.getElementById('close-modal');
+
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        }
+
+        function clearAllFilters() {
+            // Reset filter state
+            currentFilters = {
+                type: 'all',
+                topics: [],
+                authors: [],
+                level: null
+            };
+
+            // Reset UI
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+            // Reset filtered resources
+            filteredResources = [...resources];
+            sortResources();
+            renderResources();
+            updateResultsCount();
+        }
+
+        function updateResultsCount() {
+            const count = filteredResources.length;
+            const countText = count === resources.length ? 
+                `Showing all ${count.toLocaleString()} resources` :
+                `Showing ${count.toLocaleString()} of ${resources.length.toLocaleString()} resources`;
+            
+            document.getElementById('results-count').textContent = countText;
+        }
+
+        function loadResources() {
+            filteredResources = [...resources];
+            sortResources();
+            renderResources();
+            updateResultsCount();
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Load more functionality
+        document.getElementById('load-more').addEventListener('click', () => {
+            // In a real app, this would load more resources from an API
+            console.log('Loading more resources...');
+        });
+
+        // Initialize mobile menu
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        initializeMobileMenu();
+    </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islam Land - Explore Islam in 140 Languages</title>
+    <meta name="description" content="One of the largest Islamic websites introducing Islam in over 140 languages. Thousands of books, videos, audios, Islamic TV channels and radios.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Content Management System -->
+    <script src="content-manager.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #1a5f5f;
+            --warm-gold: #d4af37;
+            --soft-cream: #f8f6f0;
+            --charcoal: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #f0f4f4 100%);
+            color: var(--charcoal);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(26, 95, 95, 0.1), rgba(26, 95, 95, 0.2)), 
+                        url('resources/hero-mosque.jpg') center/cover;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .geometric-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .content-layer {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .islamic-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .islamic-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(26, 95, 95, 0.15);
+            border-color: var(--warm-gold);
+        }
+        
+        .prayer-widget {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+        }
+        
+        .gold-accent {
+            color: var(--warm-gold);
+        }
+        
+        .teal-accent {
+            color: var(--primary-teal);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2d7a7a, var(--primary-teal));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(26, 95, 95, 0.3);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .typewriter-cursor {
+            display: inline-block;
+            background-color: var(--warm-gold);
+            margin-left: 3px;
+            width: 3px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--warm-gold);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--warm-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .resource-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(26, 95, 95, 0.2);
+            border-color: var(--warm-gold);
+        }
+        
+        .prayer-time {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .countdown-timer {
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+            color: var(--warm-gold);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-teal);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                min-height: 80vh;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">☪</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold teal-accent">Islam Land</h1>
+                        <p class="text-xs text-gray-600">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-teal-600">Home</a>
+                    <a href="quran.html" class="nav-link text-gray-700 hover:text-teal-600">Quran</a>
+                    <a href="resources.html" class="nav-link text-gray-700 hover:text-teal-600">Resources</a>
+                    <a href="community.html" class="nav-link text-gray-700 hover:text-teal-600">Community</a>
+                    <a href="support-ibrahim.html" class="text-red-600 font-medium hover:text-red-700">Support Ibrahim</a>
+                    <div class="relative">
+                        <select class="bg-transparent border border-gray-300 rounded-md px-3 py-1 text-sm">
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="bg-gray-100 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button class="absolute right-2 top-2 text-gray-400 hover:text-teal-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-16 left-0 w-full h-screen bg-white z-40 md:hidden" id="mobile-menu">
+            <div class="p-6 space-y-4">
+                <a href="#home" class="block text-lg font-medium text-gray-700 hover:text-teal-600">Home</a>
+                <a href="quran.html" class="block text-lg font-medium text-gray-700 hover:text-teal-600">Quran</a>
+                <a href="resources.html" class="block text-lg font-medium text-gray-700 hover:text-teal-600">Resources</a>
+                <a href="community.html" class="block text-lg font-medium text-gray-700 hover:text-teal-600">Community</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg flex items-center justify-center relative">
+        <div class="geometric-overlay" id="geometric-canvas"></div>
+        <div class="content-layer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="mb-6">
+                        <h1 class="text-5xl lg:text-6xl font-bold text-white mb-4">
+                            <span id="typed-heading"></span>
+                        </h1>
+                        <p class="text-xl text-white/90 mb-2">Explore Islam In 140 Languages</p>
+                        <p class="text-lg text-white/80 max-w-2xl">
+                            One of the largest Islamic websites that introduce Islam in over 140 languages. 
+                            Contains thousands of books, videos and audios, Islamic TV channels and radios.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="btn-primary px-8 py-3 rounded-full font-semibold text-lg">
+                            Explore Resources
+                        </button>
+                        <button class="bg-white/20 backdrop-blur-md text-white px-8 py-3 rounded-full font-semibold text-lg border border-white/30 hover:bg-white/30 transition-all">
+                            Watch Live TV
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Prayer Times Widget -->
+                <div class="prayer-widget rounded-2xl p-8 shadow-2xl floating-element">
+                    <h3 class="text-2xl font-bold mb-6 text-center">Prayer Times</h3>
+                    <div class="text-center mb-6">
+                        <div class="text-lg opacity-90" id="current-location">📍 Detecting location...</div>
+                        <div class="text-sm opacity-75 mt-1" id="current-date"></div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between items-center py-3 border-b border-white/20">
+                            <span class="font-medium">Fajr</span>
+                            <span class="prayer-time" id="fajr-time">05:38</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-white/20">
+                            <span class="font-medium">Sunrise</span>
+                            <span class="prayer-time" id="sunrise-time">07:06</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-white/20">
+                            <span class="font-medium">Dhuhr</span>
+                            <span class="prayer-time" id="dhuhr-time">12:27</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-white/20">
+                            <span class="font-medium">Asr</span>
+                            <span class="prayer-time" id="asr-time">15:29</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3 border-b border-white/20">
+                            <span class="font-medium">Maghrib</span>
+                            <span class="prayer-time" id="maghrib-time">17:49</span>
+                        </div>
+                        <div class="flex justify-between items-center py-3">
+                            <span class="font-medium">Isha</span>
+                            <span class="prayer-time" id="isha-time">19:19</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="text-sm opacity-75 mb-2">Next Prayer In:</div>
+                        <div class="countdown-timer text-2xl font-bold" id="next-prayer-countdown">--:--:--</div>
+                        <div class="text-sm mt-2" id="next-prayer-name">Calculating...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Cards -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title fade-in-up">Explore Islamic Resources</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="books">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Books</h3>
+                    <p class="text-sm text-gray-600">19,267+ titles</p>
+                </div>
+                
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="quran">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Quran</h3>
+                    <p class="text-sm text-gray-600">Complete text</p>
+                </div>
+                
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="videos">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Videos</h3>
+                    <p class="text-sm text-gray-600">5,205+ lectures</p>
+                </div>
+                
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="audios">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Audios</h3>
+                    <p class="text-sm text-gray-600">5,322+ recordings</p>
+                </div>
+                
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="articles">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Articles</h3>
+                    <p class="text-sm text-gray-600">5,606+ posts</p>
+                </div>
+                
+                <div class="islamic-card rounded-xl p-6 text-center cursor-pointer fade-in-up" data-card="fatwas">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-teal-500 to-teal-700 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Fatwas</h3>
+                    <p class="text-sm text-gray-600">13,311+ answers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Resources Carousel -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title fade-in-up">Featured Resources</h2>
+            
+            <div class="splide" id="featured-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="resource-card mx-2">
+                                <img src="resources/quran-mushaf.jpg" alt="Quran Translation" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-bold text-lg mb-2">Al-Amir English Translation of the Quran</h3>
+                                    <p class="text-gray-600 text-sm mb-3">A comprehensive English translation of the Noble Quran with detailed commentary.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-500">By Ahmed Al-Amir</span>
+                                        <button class="text-teal-600 hover:text-teal-800 font-medium">Read More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="resource-card mx-2">
+                                <img src="resources/scholar-portraits/scholar-1.jpg" alt="Women in Islam" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-bold text-lg mb-2">Women in Islam and Refutation of Misconceptions</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Addressing common misconceptions about women's rights and status in Islam.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-500">Dr. Abd Ar-Rahman Ash-Sheha</span>
+                                        <button class="text-teal-600 hover:text-teal-800 font-medium">Read More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="resource-card mx-2">
+                                <img src="resources/scholar-portraits/scholar-2.jpg" alt="Prophet Muhammad" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-bold text-lg mb-2">Muhammad (pbuh) the Messenger of Allah</h3>
+                                    <p class="text-gray-600 text-sm mb-3">A detailed biography of Prophet Muhammad's life, teachings, and legacy.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-500">Dr. Abd Ar-Rahman Ash-Sheha</span>
+                                        <button class="text-teal-600 hover:text-teal-800 font-medium">Read More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        
+                        <li class="splide__slide">
+                            <div class="resource-card mx-2">
+                                <img src="resources/mosque-architecture/mosque-1.jpg" alt="Key to Understanding Islam" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h3 class="font-bold text-lg mb-2">The Key to Understanding Islam</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Essential concepts and principles for newcomers to understand Islam.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm text-gray-500">Dr. Abd Ar-Rahman Ash-Sheha</span>
+                                        <button class="text-teal-600 hover:text-teal-800 font-medium">Read More</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Highlights -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title fade-in-up">Community & Learning</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Live Chat Widget -->
+                <div class="islamic-card rounded-2xl p-8 fade-in-up">
+                    <h3 class="text-2xl font-bold mb-6 teal-accent">Live Islamic Chat</h3>
+                    <div class="bg-gray-50 rounded-lg p-4 h-64 overflow-y-auto mb-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center text-white text-sm font-bold">S</div>
+                                <div class="bg-white rounded-lg p-3 shadow-sm">
+                                    <p class="text-sm">Welcome to Islam Land! How can I help you today?</p>
+                                    <span class="text-xs text-gray-500">Scholar - 2 min ago</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm font-bold">U</div>
+                                <div class="bg-blue-50 rounded-lg p-3 shadow-sm">
+                                    <p class="text-sm">I'm new to Islam and want to learn about prayer times.</p>
+                                    <span class="text-xs text-gray-500">User - 1 min ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <input type="text" placeholder="Ask your question..." class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        <button class="btn-primary px-6 py-2 rounded-lg">Send</button>
+                    </div>
+                </div>
+                
+                <!-- Recent Discussions -->
+                <div class="islamic-card rounded-2xl p-8 fade-in-up">
+                    <h3 class="text-2xl font-bold mb-6 teal-accent">Recent Discussions</h3>
+                    <div class="space-y-4">
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Understanding the Five Pillars of Islam</h4>
+                            <p class="text-sm text-gray-600 mb-2">A comprehensive discussion about the fundamental principles of Islamic faith...</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>42 replies • 156 views</span>
+                                <span>2 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Quran Recitation Tips for Beginners</h4>
+                            <p class="text-sm text-gray-600 mb-2">Learn proper Tajweed and improve your Quranic recitation with expert guidance...</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>28 replies • 89 views</span>
+                                <span>5 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b border-gray-200 pb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Islamic Perspective on Modern Challenges</h4>
+                            <p class="text-sm text-gray-600 mb-2">How Islamic teachings address contemporary social and ethical issues...</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>67 replies • 234 views</span>
+                                <span>1 day ago</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full text-teal-600 hover:text-teal-800 font-medium py-2">
+                            View All Discussions →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-gradient-to-br from-teal-600 to-teal-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Global Islamic Resources</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in-up">
+                    <div class="text-4xl font-bold mb-2" id="books-count">19,267</div>
+                    <div class="text-teal-200">Islamic Books</div>
+                </div>
+                <div class="fade-in-up">
+                    <div class="text-4xl font-bold mb-2" id="videos-count">5,205</div>
+                    <div class="text-teal-200">Video Lectures</div>
+                </div>
+                <div class="fade-in-up">
+                    <div class="text-4xl font-bold mb-2" id="audios-count">5,322</div>
+                    <div class="text-teal-200">Audio Recordings</div>
+                </div>
+                <div class="fade-in-up">
+                    <div class="text-4xl font-bold mb-2" id="languages-count">140</div>
+                    <div class="text-teal-200">Languages</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">☪</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">Islam Land</h3>
+                        <p class="text-sm text-gray-400">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    One of the largest Islamic websites dedicated to spreading knowledge about Islam 
+                    in multiple languages across the globe.
+                </p>
+                
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-teal-400 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Islam Land. All rights reserved. | 
+                        <span class="text-teal-400">أرض الإسلام</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

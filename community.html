@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Community - Islam Land</title>
+    <meta name="description" content="Join the Islamic community for discussions, Q&A with scholars, and learning resources. Connect with Muslims worldwide.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #1a5f5f;
+            --warm-gold: #d4af37;
+            --soft-cream: #f8f6f0;
+            --charcoal: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #f0f4f4 100%);
+            color: var(--charcoal);
+        }
+        
+        .community-header {
+            background: linear-gradient(rgba(26, 95, 95, 0.9), rgba(26, 95, 95, 0.8)), 
+                        url('resources/mosque-architecture/mosque-2.jpg') center/cover;
+            min-height: 200px;
+        }
+        
+        .community-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(26, 95, 95, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(26, 95, 95, 0.15);
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 16px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #fafafa;
+        }
+        
+        .chat-input-area {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem;
+            background: white;
+            border-radius: 0 0 16px 16px;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-teal);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .message.user .message-avatar {
+            background: var(--warm-gold);
+        }
+        
+        .message-content {
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            max-width: 70%;
+        }
+        
+        .message.user .message-content {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 0.25rem;
+        }
+        
+        .online-indicator {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .forum-category {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .forum-category:hover {
+            border-color: var(--warm-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 95, 95, 0.1);
+        }
+        
+        .discussion-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .discussion-item:hover {
+            border-color: var(--warm-gold);
+            background: rgba(26, 95, 95, 0.02);
+        }
+        
+        .discussion-item.unread {
+            border-left: 4px solid var(--warm-gold);
+        }
+        
+        .user-badge {
+            background: var(--warm-gold);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .scholar-badge {
+            background: var(--primary-teal);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--warm-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2d7a7a, var(--primary-teal));
+            transform: translateY(-2px);
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            top: -2px;
+            right: -2px;
+        }
+        
+        @media (max-width: 768px) {
+            .chat-container {
+                height: 400px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .community-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">☪</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold teal-accent">Islam Land</h1>
+                        <p class="text-xs text-gray-600">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-teal-600">Home</a>
+                    <a href="quran.html" class="text-gray-700 hover:text-teal-600">Quran</a>
+                    <a href="resources.html" class="text-gray-700 hover:text-teal-600">Resources</a>
+                    <a href="community.html" class="text-teal-600 font-medium">Community</a>
+                    <a href="support-ibrahim.html" class="text-red-600 font-medium hover:text-red-700">Support Ibrahim</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Community Header -->
+    <section class="community-header flex items-center justify-center text-center pt-16">
+        <div class="max-w-4xl mx-auto px-4 py-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                Islamic Community
+            </h1>
+            <p class="text-xl text-white/90 mb-8">
+                Connect with Muslims worldwide, ask questions, and learn together
+            </p>
+            
+            <!-- Community Stats -->
+            <div class="grid grid-cols-3 gap-6 mt-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white mb-2" id="members-count">12,847</div>
+                    <div class="text-white/80">Active Members</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white mb-2" id="discussions-count">3,291</div>
+                    <div class="text-white/80">Discussions</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white mb-2" id="answers-count">8,765</div>
+                    <div class="text-white/80">Answers Given</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Community Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8">
+                
+                <!-- Left Column - Forum Categories -->
+                <div class="lg:col-span-1">
+                    <div class="community-card mb-8 fade-in-up">
+                        <h3 class="text-xl font-bold mb-6 teal-accent">Discussion Categories</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="forum-category" data-category="general">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">General Islam</h4>
+                                    <span class="text-sm text-gray-500">1,247 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">General discussions about Islamic faith and practice</p>
+                            </div>
+                            
+                            <div class="forum-category" data-category="quran">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">Quran & Tafsir</h4>
+                                    <span class="text-sm text-gray-500">892 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Quranic studies, recitation, and interpretation</p>
+                            </div>
+                            
+                            <div class="forum-category" data-category="hadith">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">Hadith Studies</h4>
+                                    <span class="text-sm text-gray-500">634 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Prophetic traditions and their sciences</p>
+                            </div>
+                            
+                            <div class="forum-category" data-category="fiqh">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">Islamic Jurisprudence</h4>
+                                    <span class="text-sm text-gray-500">756 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Legal rulings and Islamic law discussions</p>
+                            </div>
+                            
+                            <div class="forum-category" data-category="new-muslims">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">New Muslims</h4>
+                                    <span class="text-sm text-gray-500">423 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Support and guidance for new converts</p>
+                            </div>
+                            
+                            <div class="forum-category" data-category="contemporary">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold">Contemporary Issues</h4>
+                                    <span class="text-sm text-gray-500">512 topics</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Modern challenges and Islamic perspectives</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Top Contributors -->
+                    <div class="community-card fade-in-up">
+                        <h3 class="text-xl font-bold mb-6 teal-accent">Top Contributors</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold">S</div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Sheikh Abdullah</div>
+                                    <div class="text-sm text-gray-500">Islamic Scholar • 1,247 answers</div>
+                                </div>
+                                <span class="scholar-badge">Scholar</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-warm-gold rounded-full flex items-center justify-center text-white font-bold">F</div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Fatima Ahmed</div>
+                                    <div class="text-sm text-gray-500">Knowledgeable • 892 answers</div>
+                                </div>
+                                <span class="user-badge">Expert</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Ahmed Al-Mansouri</div>
+                                    <div class="text-sm text-gray-500">Active Member • 634 answers</div>
+                                </div>
+                                <span class="user-badge">Member</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">M</div>
+                                <div class="flex-1">
+                                    <div class="font-medium">Maria Rodriguez</div>
+                                    <div class="text-sm text-gray-500">New Muslim • 156 answers</div>
+                                </div>
+                                <span class="user-badge">Member</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Middle Column - Live Chat & Discussions -->
+                <div class="lg:col-span-2">
+                    <!-- Live Chat -->
+                    <div class="community-card mb-8 fade-in-up">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold teal-accent">Live Islamic Chat</h3>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <span class="online-indicator"></span>
+                                23 online now
+                            </div>
+                        </div>
+                        
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold">Islamic Q&A Session</h4>
+                                        <p class="text-sm opacity-90">Ask your questions to our scholars</p>
+                                    </div>
+                                    <div class="relative">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"></path>
+                                        </svg>
+                                        <div class="notification-dot"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message">
+                                    <div class="message-avatar">S</div>
+                                    <div class="message-content">
+                                        <div class="font-medium text-sm mb-1">Sheikh Abdullah</div>
+                                        <div>Welcome to Islam Land's live chat! How can I help you today?</div>
+                                        <div class="message-time">2 minutes ago</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="message">
+                                    <div class="message-avatar">U</div>
+                                    <div class="message-content">
+                                        <div class="font-medium text-sm mb-1">User</div>
+                                        <div>As-salamu alaykum! I'm new to Islam and want to learn about the five daily prayers.</div>
+                                        <div class="message-time">1 minute ago</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="message">
+                                    <div class="message-avatar">S</div>
+                                    <div class="message-content">
+                                        <div class="font-medium text-sm mb-1">Sheikh Abdullah</div>
+                                        <div>Wa alaykum as-salam! Welcome to Islam. The five daily prayers are Fajr, Dhuhr, Asr, Maghrib, and Isha. Would you like me to explain the timing and method for each?</div>
+                                        <div class="message-time">Just now</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <div class="flex space-x-2">
+                                    <input type="text" placeholder="Ask your question..." 
+                                           class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" 
+                                           id="chat-input">
+                                    <button class="btn-primary" id="send-message">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Discussions -->
+                    <div class="community-card fade-in-up">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold teal-accent">Recent Discussions</h3>
+                            <button class="text-teal-600 hover:text-teal-800 font-medium">View All</button>
+                        </div>
+                        
+                        <div class="space-y-4" id="discussions-list">
+                            <div class="discussion-item unread">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-800">Understanding the Five Pillars of Islam</h4>
+                                    <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded">New</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">A comprehensive discussion about the fundamental principles of Islamic faith and practice...</p>
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <div class="flex items-center space-x-4">
+                                        <span>Started by Maria Rodriguez</span>
+                                        <span>42 replies</span>
+                                        <span>156 views</span>
+                                    </div>
+                                    <span>2 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="discussion-item">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-800">Quran Recitation Tips for Beginners</h4>
+                                    <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">Popular</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Learn proper Tajweed and improve your Quranic recitation with expert guidance and practical tips...</p>
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <div class="flex items-center space-x-4">
+                                        <span>Started by Ahmed Al-Mansouri</span>
+                                        <span>28 replies</span>
+                                        <span>89 views</span>
+                                    </div>
+                                    <span>5 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="discussion-item">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-800">Islamic Perspective on Modern Challenges</h4>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">How Islamic teachings address contemporary social and ethical issues facing Muslims today...</p>
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <div class="flex items-center space-x-4">
+                                        <span>Started by Fatima Ahmed</span>
+                                        <span>67 replies</span>
+                                        <span>234 views</span>
+                                    </div>
+                                    <span>1 day ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="discussion-item">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h4 class="font-semibold text-gray-800">Recommended Islamic Books for New Muslims</h4>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-3">Essential reading list for those who have recently embraced Islam and want to deepen their understanding...</p>
+                                <div class="flex items-center justify-between text-xs text-gray-500">
+                                    <div class="flex items-center space-x-4">
+                                        <span>Started by Maria Rodriguez</span>
+                                        <span>34 replies</span>
+                                        <span>178 views</span>
+                                    </div>
+                                    <span>2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ask a Question Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="question-form fade-in-up">
+                <h3 class="text-2xl font-bold mb-6 teal-accent text-center">Ask an Islamic Scholar</h3>
+                <p class="text-gray-600 text-center mb-8">
+                    Have a question about Islam? Our qualified scholars are here to help you find answers.
+                </p>
+                
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Your Name</label>
+                        <input type="text" class="form-input" placeholder="Enter your name">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" class="form-input" placeholder="your@email.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Question Category</label>
+                        <select class="form-input">
+                            <option>General Islam</option>
+                            <option>Quran & Tafsir</option>
+                            <option>Hadith Studies</option>
+                            <option>Islamic Jurisprudence</option>
+                            <option>Spirituality</option>
+                            <option>Contemporary Issues</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Your Question</label>
+                        <textarea class="form-input" rows="6" placeholder="Please provide details about your question..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="btn-primary px-8 py-3 text-lg">
+                            Submit Question
+                        </button>
+                        <p class="text-sm text-gray-500 mt-3">
+                            Questions are typically answered within 24-48 hours
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">☪</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">Islam Land</h3>
+                        <p class="text-sm text-gray-400">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    One of the largest Islamic websites dedicated to spreading knowledge about Islam 
+                    in multiple languages across the globe.
+                </p>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Islam Land. All rights reserved. | 
+                        <span class="text-teal-400">أرض الإسلام</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Community Page Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCommunityPage();
+            initializeLiveChat();
+            initializeDiscussions();
+            initializeQuestionForm();
+            initializeScrollAnimations();
+            animateStats();
+        });
+
+        let chatMessages = [];
+        let currentUser = 'User';
+
+        function initializeCommunityPage() {
+            setupCategoryNavigation();
+            loadRecentDiscussions();
+        }
+
+        function setupCategoryNavigation() {
+            document.querySelectorAll('.forum-category').forEach(category => {
+                category.addEventListener('click', () => {
+                    const categoryName = category.dataset.category;
+                    navigateToCategory(categoryName);
+                });
+            });
+        }
+
+        function navigateToCategory(categoryName) {
+            // Animate category selection
+            anime({
+                targets: `[data-category="${categoryName}"]`,
+                scale: [1, 0.98, 1],
+                duration: 200,
+                easing: 'easeInOutQuad',
+                complete: () => {
+                    console.log(`Navigating to ${categoryName} category`);
+                    // In a real app, this would filter discussions by category
+                }
+            });
+        }
+
+        function initializeLiveChat() {
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('send-message');
+            const messagesContainer = document.getElementById('chat-messages');
+
+            // Send message function
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                // Add user message
+                addChatMessage(currentUser, message, true);
+                chatInput.value = '';
+
+                // Simulate scholar response after delay
+                setTimeout(() => {
+                    const scholarResponse = generateScholarResponse(message);
+                    addChatMessage('Sheikh Abdullah', scholarResponse, false);
+                }, 1500);
+            }
+
+            // Event listeners
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Auto-scroll to bottom
+            function scrollToBottom() {
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+
+            // Add message to chat
+            function addChatMessage(sender, message, isUser = false) {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${isUser ? 'user' : ''}`;
+                
+                const avatar = sender === 'Sheikh Abdullah' ? 'S' : 'U';
+                const timeAgo = 'Just now';
+
+                messageElement.innerHTML = `
+                    <div class="message-avatar">${avatar}</div>
+                    <div class="message-content">
+                        <div class="font-medium text-sm mb-1">${sender}</div>
+                        <div>${message}</div>
+                        <div class="message-time">${timeAgo}</div>
+                    </div>
+                `;
+
+                messagesContainer.appendChild(messageElement);
+                scrollToBottom();
+
+                // Animate new message
+                anime({
+                    targets: messageElement,
+                    opacity: [0, 1],
+                    translateY: [20, 0],
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            }
+
+            // Generate scholar response (simplified)
+            function generateScholarResponse(userMessage) {
+                const responses = [
+                    "That's an excellent question. Let me provide you with guidance based on Islamic teachings.",
+                    "In Islam, we find guidance on this matter through the Quran and Sunnah. Here's what you should know...",
+                    "This is a common question among Muslims. The Islamic perspective on this is...",
+                    "Thank you for your question. Based on authentic Islamic sources...",
+                    "I appreciate your curiosity about Islam. Let me explain this concept to you..."
+                ];
+                
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+
+            // Simulate periodic scholar messages
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance every 30 seconds
+                    const periodicMessages = [
+                        "Remember to seek knowledge from authentic sources.",
+                        "May Allah guide us all to the straight path.",
+                        "Feel free to ask any questions about Islam.",
+                        "Knowledge is the key to understanding our faith."
+                    ];
+                    
+                    const message = periodicMessages[Math.floor(Math.random() * periodicMessages.length)];
+                    addChatMessage('Sheikh Abdullah', message, false);
+                }
+            }, 30000);
+        }
+
+        function initializeDiscussions() {
+            const discussions = document.querySelectorAll('.discussion-item');
+            
+            discussions.forEach(discussion => {
+                discussion.addEventListener('click', () => {
+                    // Animate discussion selection
+                    anime({
+                        targets: discussion,
+                        scale: [1, 0.98, 1],
+                        duration: 200,
+                        easing: 'easeInOutQuad',
+                        complete: () => {
+                            console.log('Opening discussion...');
+                            // In a real app, this would open the discussion thread
+                        }
+                    });
+                });
+            });
+        }
+
+        function initializeQuestionForm() {
+            const form = document.querySelector('.question-form form');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Animate form submission
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.textContent = 'Submitting...';
+                submitBtn.disabled = true;
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    submitBtn.textContent = 'Question Submitted!';
+                    submitBtn.style.background = '#10b981';
+                    
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = '';
+                        form.reset();
+                    }, 2000);
+                }, 1500);
+            });
+        }
+
+        function loadRecentDiscussions() {
+            // Simulate loading more discussions
+            const discussionsList = document.getElementById('discussions-list');
+            
+            // Add some animation to existing discussions
+            anime({
+                targets: '.discussion-item',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 600,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function animateStats() {
+            const stats = [
+                { id: 'members-count', target: 12847 },
+                { id: 'discussions-count', target: 3291 },
+                { id: 'answers-count', target: 8765 }
+            ];
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        stats.forEach(stat => {
+                            animateCounter(stat.id, stat.target);
+                        });
+                        observer.disconnect();
+                    }
+                });
+            });
+
+            observer.observe(document.getElementById('members-count').parentElement.parentElement);
+        }
+
+        function animateCounter(elementId, target) {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / 100;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 30);
+        }
+
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize mobile menu
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        initializeMobileMenu();
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + Enter to send message
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                const chatInput = document.getElementById('chat-input');
+                if (document.activeElement === chatInput) {
+                    document.getElementById('send-message').click();
+                }
+            }
+        });
+
+        // Add typing indicator simulation
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chat-messages');
+            const typingElement = document.createElement('div');
+            typingElement.className = 'message';
+            typingElement.innerHTML = `
+                <div class="message-avatar">S</div>
+                <div class="message-content">
+                    <div class="text-gray-500 italic">Sheikh Abdullah is typing...</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingElement);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            setTimeout(() => {
+                typingElement.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

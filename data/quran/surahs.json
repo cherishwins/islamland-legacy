@@ -1,0 +1,324 @@
+{
+  "surahs": [
+    {
+      "id": 1,
+      "name": "Al-Fatihah",
+      "englishName": "The Opening",
+      "arabicName": "الفاتحة",
+      "verses": 7,
+      "type": "Meccan",
+      "revelationOrder": 5,
+      "themes": ["Praise", "Guidance", "Worship"],
+      "description": "The opening chapter of the Quran, containing praise of Allah and a prayer for guidance",
+      "audio": {
+        "mishary": "audio/al-fatihah-mishary.mp3",
+        "sudais": "audio/al-fatihah-sudais.mp3",
+        "minshawi": "audio/al-fatihah-minshawi.mp3"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Al-Baqarah",
+      "englishName": "The Cow",
+      "arabicName": "البقرة",
+      "verses": 286,
+      "type": "Medinan",
+      "revelationOrder": 87,
+      "themes": ["Law", "Guidance", "Stories", "Faith"],
+      "description": "The longest chapter of the Quran, covering Islamic law, stories of previous prophets, and guidance for believers",
+      "audio": {
+        "mishary": "audio/al-baqarah-mishary.mp3",
+        "sudais": "audio/al-baqarah-sudais.mp3",
+        "minshawi": "audio/al-baqarah-minshawi.mp3"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Ali Imran",
+      "englishName": "Family of Imran",
+      "arabicName": "آل عمران",
+      "verses": 200,
+      "type": "Medinan",
+      "revelationOrder": 89,
+      "themes": ["Family", "Jesus", "Mary", "Faith"],
+      "description": "Discusses the family of Imran, including Mary and Jesus, and emphasizes true faith",
+      "audio": {
+        "mishary": "audio/ali-imran-mishary.mp3",
+        "sudais": "audio/ali-imran-sudais.mp3",
+        "minshawi": "audio/ali-imran-minshawi.mp3"
+      }
+    },
+    {
+      "id": 4,
+      "name": "An-Nisa",
+      "englishName": "The Women",
+      "arabicName": "النساء",
+      "verses": 176,
+      "type": "Medinan",
+      "revelationOrder": 92,
+      "themes": ["Women", "Family", "Inheritance", "Marriage"],
+      "description": "Addresses women's rights, family law, inheritance, and social legislation",
+      "audio": {
+        "mishary": "audio/an-nisa-mishary.mp3",
+        "sudais": "audio/an-nisa-sudais.mp3",
+        "minshawi": "audio/an-nisa-minshawi.mp3"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Al-Maidah",
+      "englishName": "The Table Spread",
+      "arabicName": "المائدة",
+      "verses": 120,
+      "type": "Medinan",
+      "revelationOrder": 112,
+      "themes": ["Law", "Food", "Purity", "Relationships"],
+      "description": "Covers dietary laws, relationships with People of the Book, and legal matters",
+      "audio": {
+        "mishary": "audio/al-maidah-mishary.mp3",
+        "sudais": "audio/al-maidah-sudais.mp3",
+        "minshawi": "audio/al-maidah-minshawi.mp3"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Al-Anam",
+      "englishName": "The Cattle",
+      "arabicName": "الأنعام",
+      "verses": 165,
+      "type": "Meccan",
+      "revelationOrder": 55,
+      "themes": ["Monotheism", "Creation", "Prophets", "Day of Judgment"],
+      "description": "Emphasizes the oneness of God, discusses creation, and the stories of various prophets",
+      "audio": {
+        "mishary": "audio/al-anam-mishary.mp3",
+        "sudais": "audio/al-anam-sudais.mp3",
+        "minshawi": "audio/al-anam-minshawi.mp3"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Al-Araf",
+      "englishName": "The Heights",
+      "arabicName": "الأعراف",
+      "verses": 206,
+      "type": "Meccan",
+      "revelationOrder": 39,
+      "themes": ["Stories", "Prophets", "Heaven", "Hell", "Signs"],
+      "description": "Contains stories of various prophets and discusses the signs of God's existence",
+      "audio": {
+        "mishary": "audio/al-araf-mishary.mp3",
+        "sudais": "audio/al-araf-sudais.mp3",
+        "minshawi": "audio/al-araf-minshawi.mp3"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Al-Anfal",
+      "englishName": "The Spoils of War",
+      "arabicName": "الأنفال",
+      "verses": 75,
+      "type": "Medinan",
+      "revelationOrder": 88,
+      "themes": ["War", "Battle", "Distribution", "Unity"],
+      "description": "Revealed after the Battle of Badr, dealing with war ethics and distribution of spoils",
+      "audio": {
+        "mishary": "audio/al-anfal-mishary.mp3",
+        "sudais": "audio/al-anfal-sudais.mp3",
+        "minshawi": "audio/al-anfal-minshawi.mp3"
+      }
+    },
+    {
+      "id": 9,
+      "name": "At-Tawbah",
+      "englishName": "The Repentance",
+      "arabicName": "التوبة",
+      "verses": 129,
+      "type": "Medinan",
+      "revelationOrder": 113,
+      "themes": ["Repentance", "Hypocrites", "War", "Treaties"],
+      "description": "The only chapter without Bismillah, dealing with repentance and exposure of hypocrites",
+      "audio": {
+        "mishary": "audio/at-tawbah-mishary.mp3",
+        "sudais": "audio/at-tawbah-sudais.mp3",
+        "minshawi": "audio/at-tawbah-minshawi.mp3"
+      }
+    },
+    {
+      "id": 10,
+      "name": "Yunus",
+      "englishName": "Jonah",
+      "arabicName": "يونس",
+      "verses": 109,
+      "type": "Meccan",
+      "revelationOrder": 51,
+      "themes": ["Prophets", "Jonah", "Quran", "Signs"],
+      "description": "Named after Prophet Jonah, emphasizing God's mercy and the truth of the Quran",
+      "audio": {
+        "mishary": "audio/yunus-mishary.mp3",
+        "sudais": "audio/yunus-sudais.mp3",
+        "minshawi": "audio/yunus-minshawi.mp3"
+      }
+    },
+    {
+      "id": 11,
+      "name": "Hud",
+      "englishName": "Hud",
+      "arabicName": "هود",
+      "verses": 123,
+      "type": "Meccan",
+      "revelationOrder": 52,
+      "themes": ["Prophets", "Hud", "Destruction", "Warning"],
+      "description": "Focuses on the story of Prophet Hud and the destruction of his people",
+      "audio": {
+        "mishary": "audio/hud-mishary.mp3",
+        "sudais": "audio/hud-sudais.mp3",
+        "minshawi": "audio/hud-minshawi.mp3"
+      }
+    },
+    {
+      "id": 12,
+      "name": "Yusuf",
+      "englishName": "Joseph",
+      "arabicName": "يوسف",
+      "verses": 111,
+      "type": "Meccan",
+      "revelationOrder": 53,
+      "themes": ["Prophets", "Joseph", "Dreams", "Forgiveness"],
+      "description": "The complete story of Prophet Joseph, emphasizing patience, forgiveness, and divine wisdom",
+      "audio": {
+        "mishary": "audio/yusuf-mishary.mp3",
+        "sudais": "audio/yusuf-sudais.mp3",
+        "minshawi": "audio/yusuf-minshawi.mp3"
+      }
+    },
+    {
+      "id": 13,
+      "name": "Ar-Rad",
+      "englishName": "The Thunder",
+      "arabicName": "الرعد",
+      "verses": 43,
+      "type": "Medinan",
+      "revelationOrder": 96,
+      "themes": ["Thunder", "Signs", "Quran", "Faith"],
+      "description": "Discusses the signs of God in nature and the truth of the Quran",
+      "audio": {
+        "mishary": "audio/ar-rad-mishary.mp3",
+        "sudais": "audio/ar-rad-sudais.mp3",
+        "minshawi": "audio/ar-rad-minshawi.mp3"
+      }
+    },
+    {
+      "id": 14,
+      "name": "Ibrahim",
+      "englishName": "Abraham",
+      "arabicName": "إبراهيم",
+      "verses": 52,
+      "type": "Meccan",
+      "revelationOrder": 72,
+      "themes": ["Prophets", "Abraham", "Prayer", "Idolatry"],
+      "description": "The story of Prophet Abraham and his prayer for his descendants",
+      "audio": {
+        "mishary": "audio/ibrahim-mishary.mp3",
+        "sudais": "audio/ibrahim-sudais.mp3",
+        "minshawi": "audio/ibrahim-minshawi.mp3"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Al-Hijr",
+      "englishName": "The Rocky Tract",
+      "arabicName": "الحجر",
+      "verses": 99,
+      "type": "Meccan",
+      "revelationOrder": 54,
+      "themes": ["Prophets", "People of Thamud", "Signs", "Protection"],
+      "description": "Mentions the story of the People of Thamud and the rocky tract",
+      "audio": {
+        "mishary": "audio/al-hijr-mishary.mp3",
+        "sudais": "audio/al-hijr-sudais.mp3",
+        "minshawi": "audio/al-hijr-minshawi.mp3"
+      }
+    },
+    {
+      "id": 16,
+      "name": "An-Nahl",
+      "englishName": "The Bee",
+      "arabicName": "النحل",
+      "verses": 128,
+      "type": "Meccan",
+      "revelationOrder": 70,
+      "themes": ["Creation", "Animals", "Signs", "Blessings"],
+      "description": "Discusses God's blessings in creation, including the example of the bee",
+      "audio": {
+        "mishary": "audio/an-nahl-mishary.mp3",
+        "sudais": "audio/an-nahl-sudais.mp3",
+        "minshawi": "audio/an-nahl-minshawi.mp3"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Al-Isra",
+      "englishName": "The Night Journey",
+      "arabicName": "الإسراء",
+      "verses": 111,
+      "type": "Meccan",
+      "revelationOrder": 50,
+      "themes": ["Night Journey", "Jerusalem", "Children of Israel", "Prayer"],
+      "description": "Describes the Prophet's night journey to Jerusalem and addresses the Children of Israel",
+      "audio": {
+        "mishary": "audio/al-isra-mishary.mp3",
+        "sudais": "audio/al-isra-sudais.mp3",
+        "minshawi": "audio/al-isra-minshawi.mp3"
+      }
+    },
+    {
+      "id": 18,
+      "name": "Al-Kahf",
+      "englishName": "The Cave",
+      "arabicName": "الكهف",
+      "verses": 110,
+      "type": "Meccan",
+      "revelationOrder": 69,
+      "themes": [ "Cave", "Sleepers", "Wealth", "Knowledge"],
+      "description": "Contains four main stories including the People of the Cave and the test of wealth",
+      "audio": {
+        "mishary": "audio/al-kahf-mishary.mp3",
+        "sudais": "audio/al-kahf-sudais.mp3",
+        "minshawi": "audio/al-kahf-minshawi.mp3"
+      }
+    },
+    {
+      "id": 19,
+      "name": "Maryam",
+      "englishName": "Mary",
+      "arabicName": "مريم",
+      "verses": 98,
+      "type": "Meccan",
+      "revelationOrder": 44,
+      "themes": ["Mary", "Jesus", "Zachariah", "John", "Monotheism"],
+      "description": "Focuses on the stories of Mary, Jesus, Zachariah, and John the Baptist",
+      "audio": {
+        "mishary": "audio/maryam-mishary.mp3",
+        "sudais": "audio/maryam-sudais.mp3",
+        "minshawi": "audio/maryam-minshawi.mp3"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Ta-Ha",
+      "englishName": "Ta-Ha",
+      "arabicName": "طه",
+      "verses": 135,
+      "type": "Meccan",
+      "revelationOrder": 45,
+      "themes": ["Moses", "Quran", "Day of Judgment", "Comfort"],
+      "description": "Named with Arabic letters, contains the story of Moses and provides comfort to the Prophet",
+      "audio": {
+        "mishary": "audio/ta-ha-mishary.mp3",
+        "sudais": "audio/ta-ha-sudais.mp3",
+        "minshawi": "audio/ta-ha-minshawi.mp3"
+      }
+    }
+  ]
+}

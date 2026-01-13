@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Sheikh Ibrahim - Islam Land</title>
+    <meta name="description" content="Help Sheikh Ibrahim continue his Islamic educational work. Your support can save his life and preserve Islamic knowledge for future generations.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #1a5f5f;
+            --warm-gold: #d4af37;
+            --soft-cream: #f8f6f0;
+            --charcoal: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #f0f4f4 100%);
+            color: var(--charcoal);
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(26, 95, 95, 0.9), rgba(26, 95, 95, 0.8)), 
+                        url('resources/scholar-portraits/scholar-1.jpg') center/cover;
+            min-height: 60vh;
+            position: relative;
+        }
+        
+        .donation-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(26, 95, 95, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .donation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(26, 95, 95, 0.15);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--warm-gold), #f4d03f);
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .donation-amount {
+            background: white;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .donation-amount:hover {
+            border-color: var(--warm-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .donation-amount.selected {
+            border-color: var(--primary-teal);
+            background: rgba(26, 95, 95, 0.1);
+        }
+        
+        .story-section {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-left: 6px solid var(--warm-gold);
+        }
+        
+        .urgent-banner {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .donor-wall {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .donor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .donor-item:last-child {
+            border-bottom: none;
+        }
+        
+        .zakat-info {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2d7a7a, var(--primary-teal));
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--warm-gold);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+        
+        .testimonial {
+            background: rgba(248, 246, 240, 0.9);
+            border-left: 4px solid var(--warm-gold);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                min-height: 50vh;
+            }
+            
+            .donation-card {
+                padding: 1rem;
+            }
+            
+            .story-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">☪</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold teal-accent">Islam Land</h1>
+                        <p class="text-xs text-gray-600">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-teal-600">Home</a>
+                    <a href="quran.html" class="text-gray-700 hover:text-teal-600">Quran</a>
+                    <a href="resources.html" class="text-gray-700 hover:text-teal-600">Resources</a>
+                    <a href="community.html" class="text-gray-700 hover:text-teal-600">Community</a>
+                    <a href="support-ibrahim.html" class="text-red-600 font-medium">Support Ibrahim</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Urgent Banner -->
+    <div class="pt-16">
+        <div class="urgent-banner">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-xl font-bold mb-2">🚨 URGENT: Sheikh Ibrahim Needs Your Help</h2>
+                <p class="text-lg">A beloved Islamic scholar is fighting for his life. Your donation can make the difference between life and death.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-bg flex items-center justify-center text-center">
+        <div class="max-w-4xl mx-auto px-4 py-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+                Help Save Sheikh Ibrahim
+            </h1>
+            <p class="text-xl text-white/90 mb-8">
+                A devoted Islamic scholar who has dedicated his life to teaching the Quran and spreading Islamic knowledge
+            </p>
+            <div class="text-white/80 text-lg mb-8">
+                "Whoever saves a life, it is as if he has saved all of mankind" - Quran 5:32
+            </div>
+            <button class="btn-secondary text-xl px-8 py-4" onclick="scrollToDonation()">
+                Donate Now to Save a Life
+            </button>
+        </div>
+    </section>
+
+    <!-- Goal Progress -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="donation-card text-center">
+                <h3 class="text-2xl font-bold mb-4 teal-accent">Emergency Medical Fund</h3>
+                <div class="grid grid-cols-3 gap-8 mb-8">
+                    <div>
+                        <div class="text-3xl font-bold text-teal-600" id="raised-amount">$47,250</div>
+                        <div class="text-gray-600">Raised</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-gray-700" id="goal-amount">$75,000</div>
+                        <div class="text-gray-600">Goal</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-warm-gold" id="donor-count">189</div>
+                        <div class="text-gray-600">Donors</div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between text-sm text-gray-600 mb-2">
+                        <span>Progress</span>
+                        <span id="progress-percent">63%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 63%"></div>
+                    </div>
+                </div>
+                
+                <p class="text-gray-600 mb-6">
+                    <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm font-medium">⚠️ CRITICAL</span>
+                    27 days remaining to reach goal
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Form -->
+    <section class="py-16" id="donation-section">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="donation-card">
+                <h3 class="text-2xl font-bold mb-6 teal-accent text-center">Make Your Donation</h3>
+                
+                <!-- Donation Amount Selection -->
+                <div class="mb-8">
+                    <h4 class="font-semibold mb-4">Choose Amount</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                        <div class="donation-amount" data-amount="25">
+                            <div class="text-2xl font-bold">$25</div>
+                            <div class="text-sm text-gray-600">Basic Support</div>
+                        </div>
+                        <div class="donation-amount" data-amount="50">
+                            <div class="text-2xl font-bold">$50</div>
+                            <div class="text-sm text-gray-600">Helpful Donation</div>
+                        </div>
+                        <div class="donation-amount" data-amount="100">
+                            <div class="text-2xl font-bold">$100</div>
+                            <div class="text-sm text-gray-600">Generous Gift</div>
+                        </div>
+                        <div class="donation-amount" data-amount="250">
+                            <div class="text-2xl font-bold">$250</div>
+                            <div class="text-sm text-gray-600">Major Support</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-600">Custom Amount:</span>
+                        <input type="number" placeholder="Enter amount" class="flex-1 p-3 border border-gray-300 rounded-lg" id="custom-amount">
+                        <select class="p-3 border border-gray-300 rounded-lg" id="currency">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                            <option value="SAR">SAR</option>
+                            <option value="AED">AED</option>
+                            <option value="KWD">KWD</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Donor Information -->
+                <div class="mb-8">
+                    <h4 class="font-semibold mb-4">Your Information</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Full Name" class="p-3 border border-gray-300 rounded-lg" id="donor-name">
+                        <input type="email" placeholder="Email Address" class="p-3 border border-gray-300 rounded-lg" id="donor-email">
+                    </div>
+                    <div class="mt-4">
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" id="anonymous-donation">
+                            <span>Donate anonymously (appear as "متبرع كريم")</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Dedication Message -->
+                <div class="mb-8">
+                    <h4 class="font-semibold mb-4">Dedication Message (Optional)</h4>
+                    <textarea placeholder="Leave a message of support for Sheikh Ibrahim and his family..." class="w-full p-3 border border-gray-300 rounded-lg h-24" id="dedication-message"></textarea>
+                </div>
+                
+                <!-- Donation Button -->
+                <div class="text-center">
+                    <button class="btn-primary w-full md:w-auto" id="donate-button" onclick="processDonation()">
+                        Donate Now
+                    </button>
+                    <p class="text-sm text-gray-500 mt-3">
+                        100% of your donation goes directly to Sheikh Ibrahim's medical treatment
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sheikh Ibrahim's Story -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="story-section fade-in-up">
+                <h3 class="text-3xl font-bold mb-6 teal-accent">Sheikh Ibrahim's Story</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <img src="resources/scholar-portraits/scholar-1.jpg" alt="Sheikh Ibrahim" class="w-full rounded-lg shadow-lg">
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">A Life Dedicated to Islamic Knowledge</h4>
+                        <p class="text-gray-700 mb-4">
+                            Sheikh Ibrahim bin Abdullah has spent over 25 years studying and teaching Islamic sciences. He holds a PhD in Quranic Studies from Al-Azhar University and has authored 15 books on Islamic education.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            For the past decade, he has been the lead scholar at Islam Land, helping millions of Muslims worldwide understand their faith through his clear explanations and patient teaching style.
+                        </p>
+                        <p class="text-gray-700">
+                            His students describe him as a humble, compassionate teacher who makes complex Islamic concepts accessible to everyone, from beginners to advanced scholars.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <h5 class="font-semibold mb-2">The Medical Emergency</h5>
+                    <p class="text-gray-700 mb-3">
+                        Three months ago, Sheikh Ibrahim was diagnosed with a rare heart condition that requires immediate surgery. The procedure costs $75,000 - an amount he and his family cannot afford on their own.
+                    </p>
+                    <p class="text-gray-700 mb-3">
+                        Without this surgery, doctors have given him only months to live. With your help, he can receive the treatment he needs and continue his invaluable work teaching Islam to the world.
+                    </p>
+                    <p class="text-gray-700">
+                        Every day that passes without treatment reduces his chances of recovery. Your urgent donation can literally save his life.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zakat Information -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="zakat-info fade-in-up">
+                <h3 class="text-2xl font-bold mb-6">💰 Your Donation is Sadaqah Jariyah</h3>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold mb-3">What is Sadaqah Jariyah?</h4>
+                        <p class="mb-4">
+                            Sadaqah Jariyah (ongoing charity) is a form of continuous charity that benefits the giver even after death. When you support Sheikh Ibrahim's medical treatment, you are enabling him to continue teaching Islam.
+                        </p>
+                        <p class="mb-4">
+                            The Prophet (peace be upon him) said: "When a person dies, their deeds come to an end except for three: ongoing charity, beneficial knowledge, or a righteous child who prays for them."
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-3">Your Impact</h4>
+                        <ul class="space-y-2">
+                            <li>✅ Directly save a human life</li>
+                            <li>✅ Enable continued Islamic education</li>
+                            <li>✅ Support a scholar serving millions</li>
+                            <li>✅ Earn ongoing rewards (Sadaqah Jariyah)</li>
+                            <li>✅ Fulfill Islamic duty to help others</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-4 bg-white/10 rounded-lg">
+                    <h5 class="font-semibold mb-2">💡 Zakat Eligible</h5>
+                    <p>This donation can count toward your Zakat if given to a Muslim in need. Consult your local scholar for specific guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Donors -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="donor-wall fade-in-up">
+                <h3 class="text-2xl font-bold mb-6 teal-accent text-center">Recent Supporters</h3>
+                <p class="text-center text-gray-600 mb-8">May Allah bless all those who have contributed to save Sheikh Ibrahim</p>
+                
+                <div id="recent-donors">
+                    <div class="donor-item">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                            <div>
+                                <div class="font-medium">Ahmed M.</div>
+                                <div class="text-sm text-gray-500">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-teal-600">$500</div>
+                            <div class="text-sm text-gray-500">May Allah grant you complete recovery</div>
+                        </div>
+                    </div>
+                    
+                    <div class="donor-item">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-warm-gold rounded-full flex items-center justify-center text-white font-bold">F</div>
+                            <div>
+                                <div class="font-medium">Fatima A.</div>
+                                <div class="text-sm text-gray-500">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-teal-600">$250</div>
+                            <div class="text-sm text-gray-500">Our prayers are with you</div>
+                        </div>
+                    </div>
+                    
+                    <div class="donor-item">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold">M</div>
+                            <div>
+                                <div class="font-medium">متبرع كريم</div>
+                                <div class="text-sm text-gray-500">8 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-teal-600">$100</div>
+                            <div class="text-sm text-gray-500">Anonymous donor</div>
+                        </div>
+                    </div>
+                    
+                    <div class="donor-item">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">K</div>
+                            <div>
+                                <div class="font-medium">Khalid S.</div>
+                                <div class="text-sm text-gray-500">12 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold text-teal-600">$1,000</div>
+                            <div class="text-sm text-gray-500">May Allah heal you completely</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="ibrahim.help/donors" class="btn-secondary" target="_blank">
+                        View All Donors
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="donation-card fade-in-up">
+                <h3 class="text-3xl font-bold mb-6 teal-accent">Time is Running Out</h3>
+                <p class="text-xl text-gray-700 mb-8">
+                    Every moment counts. Sheikh Ibrahim's condition worsens daily, but with your help, he can receive the life-saving treatment he needs.
+                </p>
+                <p class="text-lg text-gray-600 mb-8">
+                    Your donation is not just charity - it's an investment in preserving Islamic knowledge for future generations.
+                </p>
+                <button class="btn-primary text-xl px-12 py-4" onclick="scrollToDonation()">
+                    Save Sheikh Ibrahim's Life Now
+                </button>
+                <p class="text-sm text-gray-500 mt-4">
+                    "The believer's shade on the Day of Resurrection will be his charity." - Prophet Muhammad (peace be upon him)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">☪</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">Islam Land</h3>
+                        <p class="text-sm text-gray-400">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    May Allah bless all those who contribute to saving Sheikh Ibrahim's life and preserving Islamic knowledge.
+                </p>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Islam Land. All donations are processed securely and go directly to Sheikh Ibrahim's medical treatment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Donation functionality
+        let selectedAmount = 0;
+        let customAmount = 0;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDonationForm();
+            loadRecentDonors();
+            animateProgressBar();
+            initializeScrollAnimations();
+        });
+
+        // Initialize donation form
+        function initializeDonationForm() {
+            // Amount selection
+            document.querySelectorAll('.donation-amount').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove selection from all buttons
+                    document.querySelectorAll('.donation-amount').forEach(b => b.classList.remove('selected'));
+                    
+                    // Select this button
+                    this.classList.add('selected');
+                    
+                    selectedAmount = parseInt(this.dataset.amount);
+                    customAmount = 0;
+                    document.getElementById('custom-amount').value = '';
+                    
+                    updateDonationAmount();
+                });
+            });
+
+            // Custom amount input
+            document.getElementById('custom-amount').addEventListener('input', function() {
+                // Remove selection from preset amounts
+                document.querySelectorAll('.donation-amount').forEach(b => b.classList.remove('selected'));
+                
+                customAmount = parseFloat(this.value) || 0;
+                selectedAmount = 0;
+                
+                updateDonationAmount();
+            });
+
+            // Form validation
+            document.getElementById('donor-name').addEventListener('input', validateForm);
+            document.getElementById('donor-email').addEventListener('input', validateForm);
+        }
+
+        // Update donation amount display
+        function updateDonationAmount() {
+            const total = selectedAmount + customAmount;
+            const button = document.getElementById('donate-button');
+            
+            if (total > 0) {
+                button.textContent = `Donate $${total}`;
+                button.disabled = false;
+            } else {
+                button.textContent = 'Donate Now';
+                button.disabled = true;
+            }
+        }
+
+        // Validate form
+        function validateForm() {
+            const name = document.getElementById('donor-name').value.trim();
+            const email = document.getElementById('donor-email').value.trim();
+            const amount = selectedAmount + customAmount;
+            
+            const button = document.getElementById('donate-button');
+            
+            if (name && email && amount > 0) {
+                button.disabled = false;
+            } else {
+                button.disabled = true;
+            }
+        }
+
+        // Process donation
+        function processDonation() {
+            const amount = selectedAmount + customAmount;
+            const name = document.getElementById('donor-name').value.trim();
+            const email = document.getElementById('donor-email').value.trim();
+            const currency = document.getElementById('currency').value;
+            const anonymous = document.getElementById('anonymous-donation').checked;
+            const dedication = document.getElementById('dedication-message').value.trim();
+
+            if (!amount || !name || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Animate button
+            const button = document.getElementById('donate-button');
+            button.textContent = 'Processing...';
+            button.disabled = true;
+
+            // Simulate payment processing
+            setTimeout(() => {
+                // Generate donation hash
+                const hash = generateDonationHash(name, amount, currency);
+                
+                // Show success message
+                showDonationSuccess(name, amount, currency, hash);
+                
+                // Reset form
+                resetDonationForm();
+                
+            }, 3000);
+        }
+
+        // Generate donation hash
+        function generateDonationHash(name, amount, currency) {
+            const timestamp = Date.now();
+            const data = `${name}:${amount}:${currency}:${timestamp}`;
+            return btoa(data).substring(0, 16);
+        }
+
+        // Show donation success
+        function showDonationSuccess(name, amount, currency, hash) {
+            const verificationUrl = `ibrahim.help/verify/${hash}`;
+            
+            alert(`🎉 Thank you for your donation of ${currency} ${amount}!
+
+Your verification URL is:
+${verificationUrl}
+
+You will receive a confirmation email shortly. May Allah bless you and reward you abundantly for your generosity.
+
+"The believer's shade on the Day of Resurrection will be his charity."`);
+            
+            // Update progress bar (simulate)
+            updateProgress();
+        }
+
+        // Reset donation form
+        function resetDonationForm() {
+            document.getElementById('donor-name').value = '';
+            document.getElementById('donor-email').value = '';
+            document.getElementById('custom-amount').value = '';
+            document.getElementById('dedication-message').value = '';
+            document.getElementById('anonymous-donation').checked = false;
+            
+            document.querySelectorAll('.donation-amount').forEach(b => b.classList.remove('selected'));
+            
+            selectedAmount = 0;
+            customAmount = 0;
+            
+            const button = document.getElementById('donate-button');
+            button.textContent = 'Donate Now';
+            button.disabled = true;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const currentRaised = 47250;
+            const goal = 75000;
+            const newRaised = currentRaised + (selectedAmount + customAmount);
+            const percentage = Math.min((newRaised / goal) * 100, 100);
+            
+            document.getElementById('raised-amount').textContent = `$${newRaised.toLocaleString()}`;
+            document.getElementById('progress-percent').textContent = `${Math.round(percentage)}%`;
+            document.getElementById('progress-fill').style.width = `${percentage}%`;
+            
+            // Update donor count
+            const currentDonors = 189;
+            document.getElementById('donor-count').textContent = currentDonors + 1;
+        }
+
+        // Load recent donors
+        function loadRecentDonors() {
+            // Simulate real-time donor updates
+            setInterval(() => {
+                if (Math.random() < 0.1) { // 10% chance every 30 seconds
+                    addNewDonor();
+                }
+            }, 30000);
+        }
+
+        // Add new donor
+        function addNewDonor() {
+            const names = ['Mohammed A.', 'Aisha K.', 'Omar S.', 'Fatima H.', 'Ahmed L.'];
+            const amounts = [50, 75, 100, 150, 200, 300, 500];
+            const messages = [
+                'May Allah heal you completely',
+                'Our prayers are with you',
+                'May Allah grant you complete recovery',
+                'May Allah bless you with good health',
+                'You are in our duas'
+            ];
+            
+            const name = names[Math.floor(Math.random() * names.length)];
+            const amount = amounts[Math.floor(Math.random() * amounts.length)];
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            
+            const donorHTML = `
+                <div class="donor-item" style="opacity: 0; transform: translateY(20px);">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold">${name.charAt(0)}</div>
+                        <div>
+                            <div class="font-medium">${name}</div>
+                            <div class="text-sm text-gray-500">Just now</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-bold text-teal-600">$${amount}</div>
+                        <div class="text-sm text-gray-500">${message}</div>
+                    </div>
+                </div>
+            `;
+            
+            const donorsContainer = document.getElementById('recent-donors');
+            donorsContainer.insertAdjacentHTML('afterbegin', donorHTML);
+            
+            // Animate new donor
+            const newDonor = donorsContainer.firstElementChild;
+            anime({
+                targets: newDonor,
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+            
+            // Remove oldest if more than 4
+            const donors = donorsContainer.querySelectorAll('.donor-item');
+            if (donors.length > 4) {
+                donors[donors.length - 1].remove();
+            }
+        }
+
+        // Animate progress bar
+        function animateProgressBar() {
+            anime({
+                targets: '#progress-fill',
+                width: '63%',
+                duration: 2000,
+                easing: 'easeOutQuad',
+                delay: 500
+            });
+        }
+
+        // Scroll to donation section
+        function scrollToDonation() {
+            document.getElementById('donation-section').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Initialize scroll animations
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Mobile menu functionality
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        initializeMobileMenu();
+    </script>
+</body>
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quran Explorer - Islam Land</title>
+    <meta name="description" content="Interactive Quran reading with Arabic text, translations, audio recitation, and tafsir commentary.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-teal: #1a5f5f;
+            --warm-gold: #d4af37;
+            --soft-cream: #f8f6f0;
+            --charcoal: #2d3748;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--soft-cream) 0%, #f0f4f4 100%);
+            color: var(--charcoal);
+        }
+        
+        .quran-header {
+            background: linear-gradient(rgba(26, 95, 95, 0.9), rgba(26, 95, 95, 0.8)), 
+                        url('resources/calligraphy-banner.jpg') center/cover;
+            min-height: 200px;
+        }
+        
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            line-height: 2.5;
+            text-align: right;
+            direction: rtl;
+            color: var(--primary-teal);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 12px;
+            border-right: 4px solid var(--warm-gold);
+        }
+        
+        .verse-number {
+            display: inline-block;
+            background: var(--warm-gold);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-size: 0.9rem;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+        
+        .surah-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .surah-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .surah-item:hover {
+            background: rgba(26, 95, 95, 0.05);
+            border-left: 4px solid var(--warm-gold);
+        }
+        
+        .surah-item.active {
+            background: rgba(26, 95, 95, 0.1);
+            border-left: 4px solid var(--warm-gold);
+            font-weight: 600;
+        }
+        
+        .audio-controls {
+            background: linear-gradient(135deg, var(--primary-teal), #2d7a7a);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--warm-gold);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .play-btn:hover {
+            background: #b8941f;
+            transform: scale(1.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--warm-gold);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        .reciter-selector {
+            background: white;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+        
+        .translation-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-teal);
+        }
+        
+        .tafsir-panel {
+            background: rgba(248, 246, 240, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .bookmark-btn {
+            background: none;
+            border: none;
+            color: var(--warm-gold);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .bookmark-btn:hover {
+            color: #b8941f;
+            transform: scale(1.2);
+        }
+        
+        .bookmark-btn.active {
+            color: #ff6b6b;
+        }
+        
+        .search-box {
+            background: white;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--warm-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .verse-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+        }
+        
+        .nav-btn {
+            background: var(--primary-teal);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #2d7a7a;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .quran-layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .main-content {
+                order: 1;
+            }
+            
+            .audio-panel {
+                order: 3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">☪</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold teal-accent">Islam Land</h1>
+                        <p class="text-xs text-gray-600">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-teal-600">Home</a>
+                    <a href="quran.html" class="text-teal-600 font-medium">Quran</a>
+                    <a href="resources.html" class="text-gray-700 hover:text-teal-600">Resources</a>
+                    <a href="community.html" class="text-gray-700 hover:text-teal-600">Community</a>
+                    <a href="support-ibrahim.html" class="text-red-600 font-medium hover:text-red-700">Support Ibrahim</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quran Header -->
+    <section class="quran-header flex items-center justify-center text-center pt-16">
+        <div class="max-w-4xl mx-auto px-4 py-12">
+            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-4">
+                Quran Explorer
+            </h1>
+            <p class="text-xl text-white/90 mb-6">
+                Read, listen, and understand the Holy Quran with translations and tafsir
+            </p>
+            <div class="text-white/80 arabic-text text-3xl">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Quran Interface -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8 quran-layout">
+                
+                <!-- Left Sidebar - Surah List -->
+                <div class="lg:w-1/4 sidebar">
+                    <div class="bg-white rounded-xl shadow-lg p-6 fade-in-up">
+                        <h3 class="text-xl font-bold mb-4 teal-accent">Surahs (Chapters)</h3>
+                        
+                        <!-- Search -->
+                        <input type="text" placeholder="Search Surahs..." class="search-box mb-4" id="surah-search">
+                        
+                        <!-- Surah List -->
+                        <div class="surah-list" id="surah-list">
+                            <!-- Surah items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content Area -->
+                <div class="lg:w-1/2 main-content">
+                    <!-- Current Surah Info -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6 fade-in-up">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-2xl font-bold teal-accent" id="current-surah-name">Al-Fatihah</h2>
+                                <p class="text-gray-600" id="current-surah-info">The Opening • 7 verses • Meccan</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="bookmark-btn" id="bookmark-surah" title="Bookmark this Surah">
+                                    ☆
+                                </button>
+                                <button class="text-teal-600 hover:text-teal-800" title="Share">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M15 8a3 3 0 10-2.977-2.63l-4.94 2.47a3 3 0 100 4.319l4.94 2.47a3 3 0 10.895-1.789l-4.94-2.47a3.027 3.027 0 000-.74l4.94-2.47C13.456 7.68 14.19 8 15 8z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Verse Navigation -->
+                        <div class="verse-navigation">
+                            <button class="nav-btn" id="prev-verse">← Previous</button>
+                            <div class="text-center">
+                                <span class="font-medium">Verse </span>
+                                <span id="current-verse">1</span>
+                                <span class="font-medium"> of </span>
+                                <span id="total-verses">7</span>
+                            </div>
+                            <button class="nav-btn" id="next-verse">Next →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Arabic Text -->
+                    <div class="arabic-text mb-6 fade-in-up" id="arabic-text">
+                        <span class="verse-number">1</span>
+                        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                        <span class="verse-number">2</span>
+                        الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+                        <span class="verse-number">3</span>
+                        الرَّحْمَٰنِ الرَّحِيمِ
+                        <span class="verse-number">4</span>
+                        مَالِكِ يَوْمِ الدِّينِ
+                        <span class="verse-number">5</span>
+                        إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+                        <span class="verse-number">6</span>
+                        اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+                        <span class="verse-number">7</span>
+                        صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+                    </div>
+                    
+                    <!-- Translation -->
+                    <div class="translation-text mb-6 fade-in-up" id="translation-text">
+                        <h4 class="font-bold mb-3 text-teal-700">English Translation (Sahih International)</h4>
+                        <p class="mb-4">
+                            <strong>1.</strong> In the name of Allah, the Entirely Merciful, the Especially Merciful.
+                        </p>
+                        <p class="mb-4">
+                            <strong>2.</strong> [All] praise is [due] to Allah, Lord of the worlds -
+                        </p>
+                        <p class="mb-4">
+                            <strong>3.</strong> The Entirely Merciful, the Especially Merciful,
+                        </p>
+                        <p class="mb-4">
+                            <strong>4.</strong> Sovereign of the Day of Recompense.
+                        </p>
+                        <p class="mb-4">
+                            <strong>5.</strong> It is You we worship and You we ask for help.
+                        </p>
+                        <p class="mb-4">
+                            <strong>6.</strong> Guide us to the straight path -
+                        </p>
+                        <p class="mb-4">
+                            <strong>7.</strong> The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.
+                        </p>
+                    </div>
+                    
+                    <!-- Tafsir Panel -->
+                    <div class="tafsir-panel fade-in-up" id="tafsir-panel">
+                        <h4 class="font-bold mb-3 text-teal-700">Tafsir Commentary (Ibn Kathir)</h4>
+                        <div class="text-sm text-gray-700 leading-relaxed">
+                            <p class="mb-3">
+                                <strong>Al-Fatihah is called the Opening of the Quran:</strong> It is the opening of the Book (the Quran) and the foundation of the prayer. It is the seven oft-repeated verses that Allah has honored and chosen from the Quran. They are the best of what has been revealed in the Books of Allah.
+                            </p>
+                            <p class="mb-3">
+                                <strong>Bismillah:</strong> The scholars differ regarding the Basmalah (saying Bismillah). Some of them say that it is a verse from every Surah (chapter) except Surah At-Tawbah. Others say that it is not a verse in any Surah except Surah An-Naml (27:30), where it was revealed as a verse, and that it is written at the beginning of every Surah as a blessing and to separate between the Surahs.
+                            </p>
+                            <p>
+                                <strong>Ar-Rahman and Ar-Raheem:</strong> Ar-Rahman and Ar-Raheem are two names deriving from the same root, mercy. Ar-Rahman is the One who has mercy that encompasses all of His creation, while Ar-Raheem is the One who has mercy for the believers only.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Sidebar - Audio & Controls -->
+                <div class="lg:w-1/4 audio-panel">
+                    <!-- Audio Controls -->
+                    <div class="audio-controls fade-in-up">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold">Audio Recitation</h4>
+                            <button class="bookmark-btn" id="bookmark-verse" title="Bookmark this verse">
+                                ☆
+                            </button>
+                        </div>
+                        
+                        <!-- Play Controls -->
+                        <div class="flex items-center space-x-4 mb-4">
+                            <button class="play-btn" id="play-pause-btn">
+                                ▶
+                            </button>
+                            <div class="flex-1">
+                                <div class="progress-bar" id="progress-bar">
+                                    <div class="progress-fill" id="progress-fill"></div>
+                                </div>
+                                <div class="flex justify-between text-xs mt-1 opacity-75">
+                                    <span id="current-time">0:00</span>
+                                    <span id="total-time">0:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reciter Selection -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Reciter</label>
+                            <select class="reciter-selector w-full" id="reciter-select">
+                                <option value="mishary">Mishary Al-Afasy</option>
+                                <option value="sudais">Abdul Rahman Al-Sudais</option>
+                                <option value="minshawi">Al-Minshawi</option>
+                                <option value="ghamdi">Saad Al-Ghamdi</option>
+                                <option value="hudhaify">Ali Al-Hudhaify</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Speed Control -->
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2">Playback Speed</label>
+                            <input type="range" min="0.5" max="2" step="0.1" value="1" class="w-full" id="speed-control">
+                            <div class="text-center text-sm mt-1 opacity-75">
+                                <span id="speed-display">1.0x</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Repeat Options -->
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="repeat-verse" class="rounded">
+                                <span class="text-sm">Repeat current verse</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" id="repeat-surah" class="rounded">
+                                <span class="text-sm">Repeat entire Surah</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Bookmarks Panel -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mt-6 fade-in-up">
+                        <h4 class="font-bold mb-4 teal-accent">Bookmarks</h4>
+                        <div id="bookmarks-list" class="space-y-2">
+                            <div class="text-sm text-gray-500 text-center py-4">
+                                No bookmarks yet
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 text-teal-600 hover:text-teal-800 font-medium text-sm">
+                            View All Bookmarks
+                        </button>
+                    </div>
+                    
+                    <!-- Recent Reading -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mt-6 fade-in-up">
+                        <h4 class="font-bold mb-4 teal-accent">Recent Reading</h4>
+                        <div class="space-y-3">
+                            <div class="border-l-4 border-teal-600 pl-3">
+                                <div class="font-medium text-sm">Al-Fatihah</div>
+                                <div class="text-xs text-gray-500">Verse 1-7 • Just now</div>
+                            </div>
+                            <div class="border-l-4 border-gray-300 pl-3">
+                                <div class="font-medium text-sm">Al-Baqarah</div>
+                                <div class="text-xs text-gray-500">Verse 255 • Yesterday</div>
+                            </div>
+                            <div class="border-l-4 border-gray-300 pl-3">
+                                <div class="font-medium text-sm">Al-Ikhlas</div>
+                                <div class="text-xs text-gray-500">Verse 1-4 • 2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">☪</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold">Islam Land</h3>
+                        <p class="text-sm text-gray-400">أرض الإسلام</p>
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                    One of the largest Islamic websites dedicated to spreading knowledge about Islam 
+                    in multiple languages across the globe.
+                </p>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400 text-sm">
+                        © 2024 Islam Land. All rights reserved. | 
+                        <span class="text-teal-400">أرض الإسلام</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quran Explorer Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQuranExplorer();
+            initializeAudioControls();
+            initializeBookmarks();
+            initializeSurahList();
+            initializeScrollAnimations();
+            initializeMobileMenu();
+        });
+
+        // Sample Surah data
+        const surahs = [
+            { id: 1, name: 'Al-Fatihah', english: 'The Opening', verses: 7, type: 'Meccan' },
+            { id: 2, name: 'Al-Baqarah', english: 'The Cow', verses: 286, type: 'Medinan' },
+            { id: 3, name: 'Ali Imran', english: 'Family of Imran', verses: 200, type: 'Medinan' },
+            { id: 4, name: 'An-Nisa', english: 'The Women', verses: 176, type: 'Medinan' },
+            { id: 5, name: 'Al-Maidah', english: 'The Table Spread', verses: 120, type: 'Medinan' },
+            { id: 6, name: 'Al-Anam', english: 'The Cattle', verses: 165, type: 'Meccan' },
+            { id: 7, name: 'Al-Araf', english: 'The Heights', verses: 206, type: 'Meccan' },
+            { id: 8, name: 'Al-Anfal', english: 'The Spoils of War', verses: 75, type: 'Medinan' },
+            { id: 9, name: 'At-Tawbah', english: 'The Repentance', verses: 129, type: 'Medinan' },
+            { id: 10, name: 'Yunus', english: 'Jonah', verses: 109, type: 'Meccan' },
+            { id: 11, name: 'Hud', english: 'Hud', verses: 123, type: 'Meccan' },
+            { id: 12, name: 'Yusuf', english: 'Joseph', verses: 111, type: 'Meccan' },
+            { id: 13, name: 'Ar-Rad', english: 'The Thunder', verses: 43, type: 'Medinan' },
+            { id: 14, name: 'Ibrahim', english: 'Abraham', verses: 52, type: 'Meccan' },
+            { id: 15, name: 'Al-Hijr', english: 'The Rocky Tract', verses: 99, type: 'Meccan' },
+            { id: 16, name: 'An-Nahl', english: 'The Bee', verses: 128, type: 'Meccan' },
+            { id: 17, name: 'Al-Isra', english: 'The Night Journey', verses: 111, type: 'Meccan' },
+            { id: 18, name: 'Al-Kahf', english: 'The Cave', verses: 110, type: 'Meccan' },
+            { id: 19, name: 'Maryam', english: 'Mary', verses: 98, type: 'Meccan' },
+            { id: 20, name: 'Ta-Ha', english: 'Ta-Ha', verses: 135, type: 'Meccan' }
+        ];
+
+        let currentSurah = 1;
+        let currentVerse = 1;
+        let isPlaying = false;
+        let audioElement = null;
+        let bookmarks = JSON.parse(localStorage.getItem('quran-bookmarks') || '[]');
+
+        function initializeQuranExplorer() {
+            loadCurrentSurah();
+            setupVerseNavigation();
+            setupSurahSearch();
+        }
+
+        function initializeSurahList() {
+            const surahList = document.getElementById('surah-list');
+            
+            surahs.forEach(surah => {
+                const surahItem = document.createElement('div');
+                surahItem.className = `surah-item ${surah.id === currentSurah ? 'active' : ''}`;
+                surahItem.innerHTML = `
+                    <div class="font-medium">${surah.id}. ${surah.name}</div>
+                    <div class="text-sm text-gray-600">${surah.english} • ${surah.verses} verses</div>
+                `;
+                
+                surahItem.addEventListener('click', () => {
+                    selectSurah(surah.id);
+                });
+                
+                surahList.appendChild(surahItem);
+            });
+        }
+
+        function selectSurah(surahId) {
+            currentSurah = surahId;
+            currentVerse = 1;
+            
+            // Update active state
+            document.querySelectorAll('.surah-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.surah-item:nth-child(${surahId})`).classList.add('active');
+            
+            loadCurrentSurah();
+        }
+
+        function loadCurrentSurah() {
+            const surah = surahs[currentSurah - 1];
+            
+            // Update surah info
+            document.getElementById('current-surah-name').textContent = surah.name;
+            document.getElementById('current-surah-info').textContent = 
+                `${surah.english} • ${surah.verses} verses • ${surah.type}`;
+            document.getElementById('total-verses').textContent = surah.verses;
+            
+            // Update verse navigation
+            document.getElementById('current-verse').textContent = currentVerse;
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prev-verse');
+            const nextBtn = document.getElementById('next-verse');
+            
+            prevBtn.disabled = currentVerse === 1;
+            nextBtn.disabled = currentVerse === surah.verses;
+            
+            // Load verse content (in a real app, this would fetch from API)
+            loadVerseContent();
+        }
+
+        function loadVerseContent() {
+            // Sample content - in a real app, this would be fetched from a Quran API
+            const sampleContent = {
+                1: { // Al-Fatihah
+                    arabic: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ`,
+                    translation: `In the name of Allah, the Entirely Merciful, the Especially Merciful.`,
+                    tafsir: `This verse, known as the Basmalah, is recited at the beginning of every Surah except Surah At-Tawbah. It signifies seeking blessings and help from Allah before beginning any task.`
+                },
+                2: {
+                    arabic: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ`,
+                    translation: `[All] praise is [due] to Allah, Lord of the worlds -`,
+                    tafsir: `All praise and thanks belong to Allah, who is the Lord and Sustainer of all creation. This verse establishes the fundamental Islamic principle of recognizing Allah as the sole object of worship and praise.`
+                }
+            };
+            
+            const content = sampleContent[currentVerse] || sampleContent[1];
+            
+            // Update content with animation
+            anime({
+                targets: '#arabic-text',
+                opacity: [1, 0],
+                duration: 200,
+                complete: () => {
+                    document.getElementById('arabic-text').innerHTML = 
+                        `<span class="verse-number">${currentVerse}</span>${content.arabic}`;
+                    anime({
+                        targets: '#arabic-text',
+                        opacity: [0, 1],
+                        duration: 300
+                    });
+                }
+            });
+            
+            anime({
+                targets: '#translation-text',
+                opacity: [1, 0],
+                duration: 200,
+                complete: () => {
+                    document.getElementById('translation-text').innerHTML = `
+                        <h4 class="font-bold mb-3 text-teal-700">English Translation (Sahih International)</h4>
+                        <p class="mb-4"><strong>${currentVerse}.</strong> ${content.translation}</p>
+                    `;
+                    anime({
+                        targets: '#translation-text',
+                        opacity: [0, 1],
+                        duration: 300
+                    });
+                }
+            });
+        }
+
+        function setupVerseNavigation() {
+            document.getElementById('prev-verse').addEventListener('click', () => {
+                if (currentVerse > 1) {
+                    currentVerse--;
+                    loadCurrentSurah();
+                }
+            });
+            
+            document.getElementById('next-verse').addEventListener('click', () => {
+                const surah = surahs[currentSurah - 1];
+                if (currentVerse < surah.verses) {
+                    currentVerse++;
+                    loadCurrentSurah();
+                }
+            });
+        }
+
+        function setupSurahSearch() {
+            const searchInput = document.getElementById('surah-search');
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const surahItems = document.querySelectorAll('.surah-item');
+                
+                surahItems.forEach((item, index) => {
+                    const surah = surahs[index];
+                    const match = surah.name.toLowerCase().includes(query) || 
+                                 surah.english.toLowerCase().includes(query);
+                    
+                    item.style.display = match ? 'block' : 'none';
+                });
+            });
+        }
+
+        function initializeAudioControls() {
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const progressBar = document.getElementById('progress-bar');
+            const progressFill = document.getElementById('progress-fill');
+            const speedControl = document.getElementById('speed-control');
+            const speedDisplay = document.getElementById('speed-display');
+            const reciterSelect = document.getElementById('reciter-select');
+            
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            
+            speedControl.addEventListener('input', (e) => {
+                const speed = e.target.value;
+                speedDisplay.textContent = speed + 'x';
+                if (audioElement) {
+                    audioElement.playbackRate = speed;
+                }
+            });
+            
+            progressBar.addEventListener('click', (e) => {
+                const rect = progressBar.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
+                progressFill.style.width = (percent * 100) + '%';
+                
+                if (audioElement) {
+                    audioElement.currentTime = percent * audioElement.duration;
+                }
+            });
+        }
+
+        function togglePlayPause() {
+            const btn = document.getElementById('play-pause-btn');
+            
+            if (isPlaying) {
+                btn.textContent = '▶';
+                isPlaying = false;
+                if (audioElement) {
+                    audioElement.pause();
+                }
+            } else {
+                btn.textContent = '⏸';
+                isPlaying = true;
+                playAudio();
+            }
+        }
+
+        function playAudio() {
+            // In a real app, this would load and play actual Quran audio
+            console.log(`Playing ${surahs[currentSurah - 1].name} verse ${currentVerse}`);
+            
+            // Simulate audio playback
+            let progress = 0;
+            const duration = 30000; // 30 seconds
+            const interval = setInterval(() => {
+                progress += 100;
+                const percent = (progress / duration) * 100;
+                document.getElementById('progress-fill').style.width = percent + '%';
+                
+                document.getElementById('current-time').textContent = 
+                    Math.floor(progress / 1000) + ':' + Math.floor((progress % 1000) / 10).toString().padStart(2, '0');
+                document.getElementById('total-time').textContent = 
+                    Math.floor(duration / 1000) + ':00';
+                
+                if (progress >= duration) {
+                    clearInterval(interval);
+                    document.getElementById('play-pause-btn').textContent = '▶';
+                    isPlaying = false;
+                    document.getElementById('progress-fill').style.width = '0%';
+                }
+            }, 100);
+        }
+
+        function initializeBookmarks() {
+            const bookmarkSurahBtn = document.getElementById('bookmark-surah');
+            const bookmarkVerseBtn = document.getElementById('bookmark-verse');
+            
+            bookmarkSurahBtn.addEventListener('click', () => {
+                toggleBookmark('surah', currentSurah);
+            });
+            
+            bookmarkVerseBtn.addEventListener('click', () => {
+                toggleBookmark('verse', `${currentSurah}:${currentVerse}`);
+            });
+            
+            updateBookmarksDisplay();
+        }
+
+        function toggleBookmark(type, identifier) {
+            const bookmarkId = `${type}-${identifier}`;
+            const existingIndex = bookmarks.findIndex(b => b.id === bookmarkId);
+            
+            if (existingIndex >= 0) {
+                // Remove bookmark
+                bookmarks.splice(existingIndex, 1);
+            } else {
+                // Add bookmark
+                const surah = surahs[currentSurah - 1];
+                bookmarks.push({
+                    id: bookmarkId,
+                    type: type,
+                    identifier: identifier,
+                    surahName: surah.name,
+                    verse: type === 'verse' ? currentVerse : null,
+                    date: new Date().toISOString()
+                });
+            }
+            
+            localStorage.setItem('quran-bookmarks', JSON.stringify(bookmarks));
+            updateBookmarksDisplay();
+            updateBookmarkButtons();
+        }
+
+        function updateBookmarksDisplay() {
+            const bookmarksList = document.getElementById('bookmarks-list');
+            
+            if (bookmarks.length === 0) {
+                bookmarksList.innerHTML = `
+                    <div class="text-sm text-gray-500 text-center py-4">
+                        No bookmarks yet
+                    </div>
+                `;
+                return;
+            }
+            
+            bookmarksList.innerHTML = bookmarks.slice(0, 5).map(bookmark => `
+                <div class="border-l-4 border-teal-600 pl-3 py-2 cursor-pointer hover:bg-gray-50 rounded">
+                    <div class="font-medium text-sm">${bookmark.surahName}</div>
+                    <div class="text-xs text-gray-500">
+                        ${bookmark.type === 'verse' ? `Verse ${bookmark.verse}` : 'Entire Surah'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBookmarkButtons() {
+            const surahBookmarked = bookmarks.some(b => b.id === `surah-${currentSurah}`);
+            const verseBookmarked = bookmarks.some(b => b.id === `verse-${currentSurah}:${currentVerse}`);
+            
+            document.getElementById('bookmark-surah').classList.toggle('active', surahBookmarked);
+            document.getElementById('bookmark-verse').classList.toggle('active', verseBookmarked);
+        }
+
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('active');
+                });
+            }
+        }
+
+        // Initialize reciter selection
+        document.getElementById('reciter-select').addEventListener('change', (e) => {
+            console.log('Selected reciter:', e.target.value);
+            // In a real app, this would change the audio source
+        });
+
+        // Add smooth transitions when changing verses
+        function animateVerseChange() {
+            anime({
+                targets: '.arabic-text, .translation-text',
+                scale: [0.98, 1],
+                opacity: [0.8, 1],
+                duration: 400,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (e.code === 'ArrowLeft') {
+                if (currentVerse > 1) {
+                    currentVerse--;
+                    loadCurrentSurah();
+                }
+            } else if (e.code === 'ArrowRight') {
+                const surah = surahs[currentSurah - 1];
+                if (currentVerse < surah.verses) {
+                    currentVerse++;
+                    loadCurrentSurah();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
